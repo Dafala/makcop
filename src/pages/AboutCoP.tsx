@@ -1,7 +1,7 @@
 import { Target, Users, BookOpen, TrendingUp, Building2, Heart, Quote } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FeatureCard from "@/components/ui/FeatureCard";
-import collaborationImage from "@/assets/collaboration-team.jpg";
+import partnersGroupPhoto from "@/assets/partners-group-photo.png";
 import persuadeMeeting from "@/assets/persuade-meeting.jpg";
 import profWanyenze from "@/assets/prof-wanyenze.jpg";
 
@@ -55,8 +55,8 @@ const AboutCoP = () => {
             </div>
             <div className="hidden lg:block">
               <img 
-                src={collaborationImage} 
-                alt="Healthcare data analysts collaborating" 
+                src={partnersGroupPhoto} 
+                alt="PERSuADE partners group photo at regional meeting" 
                 className="w-full h-80 object-cover rounded-xl shadow-lg"
               />
             </div>
