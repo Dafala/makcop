@@ -29,7 +29,7 @@ export const countries: Country[] = [
     ],
     description: "Ethiopia's phased HMIS transformation, anchored in national policy and strengthened through long-standing university partnerships, has progressively institutionalized routine data use for planning, budgeting, and performance monitoring. Over two decades, the country has transitioned from fragmented, paper-based reporting to a standardized, digital, and interoperable system.",
     presenter: {
-      name: "Mesoud Mohammed Ahmed",
+      name: "Mr. Mesoud Mohammed Ahmed",
       title: "Lead, Statistics and Information Team, Strategic Affairs Executive Office, Ministry of Health, Ethiopia"
     },
     stats: [
@@ -51,8 +51,8 @@ export const countries: Country[] = [
     ],
     description: "Rwanda's success is anchored in strong governance and enforcement culture. Routine data use is embedded in performance contracts, validation meetings are mandatory, and facility leaders are accountable for data quality and use. The result has been high trust in routine data and reduced reliance on parallel systems.",
     presenter: {
-      name: "Donatien Ngabo",
-      title: "Director of Monitoring and Evaluation, Ministry of Health, Rwanda"
+      name: "Mr. Donatien Ngabo",
+      title: "Director of Monitoring & Evaluation, Ministry of Health, Rwanda"
     },
     quote: "Rwanda has also created opportunities for cross-country learning. The Rwanda Health Intelligence Center integrates multi-source data, supports rapid analytics, and strengthens emergency preparedness. Many countries have visited Rwanda to learn from this model."
   },
@@ -69,7 +69,7 @@ export const countries: Country[] = [
     ],
     description: "Uganda has advanced institutionalization through strengthened governance structures, a National Health Data Warehouse, and expanded use of DHIS2 dashboards for planning and outbreak response. The National Health Data Warehouse brings together EMR, eLMIS, and DHIS2-based national reporting platforms for real-time health tracking.",
     presenter: {
-      name: "Faridah Nansamba",
+      name: "Ms. Faridah Nansamba",
       title: "Quantitative Economist, Health Information Management, Ministry of Health, Uganda"
     },
     quote: "There is now wider availability and use of dashboards, supporting rapid interpretation of trends and identification of performance gaps. Data analysis has been formally integrated into routine programme management processes at both national and subnational levels."
@@ -87,7 +87,7 @@ export const countries: Country[] = [
     ],
     description: "Zimbabwe's journey toward institutionalizing routine data analysis and use has been shaped by both economic shocks and recurring public health emergencies. Following the 2008 economic downturn, the country deliberately strengthened monitoring and evaluation to ensure data-informed health-sector decision-making.",
     presenter: {
-      name: "Manes Munyanyi",
+      name: "Mr. Manes Munyanyi",
       title: "Deputy Director, Health Information and Surveillance Systems, Ministry of Health and Child Care, Zimbabwe"
     },
     quote: "Within the TB program, we use a customized DHIS2 module during supportive supervision. As teams conduct supervision, the system flags data quality issues in real time, such as variances and verification factors, allowing immediate corrective action."
