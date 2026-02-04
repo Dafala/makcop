@@ -1,41 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Data Analytics Bulletin Design System
-   Colors: Deep navy, warm sand, teal accent, amber highlight
-   Typography: Playfair Display (headings), Inter (body)
+/* Health Data Analytics CoP Design System
+   Colors: Makerere Maroon, Navy, Gold on White
+   Typography: Inter (clean, professional)
 */
 
 @layer base {
   :root {
-    /* Warm sand/cream background */
-    --background: 40 33% 96%;
-    --foreground: 220 30% 15%;
+    /* Pure white background */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 20%;
 
-    /* Cards with slight warmth */
-    --card: 40 25% 98%;
-    --card-foreground: 220 30% 15%;
+    /* White cards */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
 
-    --popover: 40 25% 98%;
-    --popover-foreground: 220 30% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
 
-    /* Deep navy primary */
-    --primary: 220 50% 20%;
-    --primary-foreground: 40 33% 96%;
+    /* Makerere Maroon primary */
+    --primary: 0 100% 27%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Warm sand secondary */
-    --secondary: 35 30% 90%;
-    --secondary-foreground: 220 30% 20%;
+    /* Light gray secondary */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 15% 20%;
 
-    /* Muted warm tones */
-    --muted: 35 20% 92%;
-    --muted-foreground: 220 15% 45%;
+    /* Muted gray tones */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 45%;
 
-    /* Teal accent */
-    --accent: 175 55% 35%;
+    /* Navy accent */
+    --accent: 213 54% 24%;
     --accent-foreground: 0 0% 100%;
 
     /* Alert/warning states */
@@ -43,90 +43,86 @@
     --destructive-foreground: 0 0% 100%;
 
     /* Borders and inputs */
-    --border: 35 20% 85%;
-    --input: 35 20% 88%;
-    --ring: 175 55% 35%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 0 100% 27%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Custom brand colors */
-    --navy: 220 50% 20%;
-    --navy-light: 220 40% 35%;
-    --teal: 175 55% 35%;
-    --teal-light: 175 45% 45%;
-    --amber: 35 85% 55%;
-    --amber-light: 38 90% 65%;
-    --sand: 40 33% 96%;
-    --sand-dark: 35 25% 85%;
+    /* Custom brand colors - Makerere University */
+    --maroon: 0 100% 27%;
+    --maroon-light: 0 70% 40%;
+    --navy: 213 54% 24%;
+    --navy-light: 213 40% 35%;
+    --gold: 43 76% 52%;
+    --gold-light: 43 85% 65%;
     
-    /* Gradients */
-    --gradient-navy: linear-gradient(135deg, hsl(220 50% 20%), hsl(220 45% 30%));
-    --gradient-teal: linear-gradient(135deg, hsl(175 55% 35%), hsl(175 45% 45%));
-    --gradient-hero: linear-gradient(180deg, hsl(220 50% 15% / 0.9), hsl(220 50% 20% / 0.7));
-    --gradient-warm: linear-gradient(135deg, hsl(35 85% 55% / 0.1), hsl(175 55% 35% / 0.1));
+    /* Neutral grays */
+    --gray-50: 220 14% 98%;
+    --gray-100: 220 14% 96%;
+    --gray-200: 220 13% 91%;
+    --gray-600: 220 10% 45%;
+    --gray-800: 220 15% 20%;
 
     /* Shadows */
-    --shadow-sm: 0 2px 8px hsl(220 30% 15% / 0.08);
-    --shadow-md: 0 4px 16px hsl(220 30% 15% / 0.1);
-    --shadow-lg: 0 8px 32px hsl(220 30% 15% / 0.12);
-    --shadow-glow: 0 0 30px hsl(175 55% 35% / 0.2);
+    --shadow-sm: 0 1px 2px hsl(220 15% 20% / 0.05);
+    --shadow-md: 0 4px 6px hsl(220 15% 20% / 0.07);
+    --shadow-lg: 0 10px 15px hsl(220 15% 20% / 0.1);
 
-    --sidebar-background: 40 33% 96%;
-    --sidebar-foreground: 220 30% 15%;
-    --sidebar-primary: 220 50% 20%;
-    --sidebar-primary-foreground: 40 33% 96%;
-    --sidebar-accent: 175 55% 35%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 15% 20%;
+    --sidebar-primary: 0 100% 27%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 54% 24%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 35 20% 85%;
-    --sidebar-ring: 175 55% 35%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 0 100% 27%;
   }
 
   .dark {
-    --background: 220 35% 10%;
-    --foreground: 40 20% 95%;
+    --background: 220 20% 10%;
+    --foreground: 0 0% 95%;
 
-    --card: 220 35% 14%;
-    --card-foreground: 40 20% 95%;
+    --card: 220 20% 14%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 220 35% 14%;
-    --popover-foreground: 40 20% 95%;
+    --popover: 220 20% 14%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 40 33% 90%;
-    --primary-foreground: 220 35% 10%;
+    --primary: 0 85% 45%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 30% 20%;
-    --secondary-foreground: 40 20% 95%;
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 0 0% 95%;
 
-    --muted: 220 30% 18%;
-    --muted-foreground: 40 15% 65%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 65%;
 
-    --accent: 175 50% 45%;
-    --accent-foreground: 220 35% 10%;
+    --accent: 213 45% 40%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 65% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 25% 22%;
-    --input: 220 25% 22%;
-    --ring: 175 50% 45%;
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 0 85% 45%;
 
-    --navy: 220 40% 85%;
-    --navy-light: 220 35% 70%;
-    --teal: 175 50% 50%;
-    --teal-light: 175 45% 60%;
-    --amber: 35 80% 60%;
-    --amber-light: 38 85% 70%;
-    --sand: 220 35% 14%;
-    --sand-dark: 220 30% 20%;
+    --maroon: 0 85% 55%;
+    --maroon-light: 0 75% 65%;
+    --navy: 213 45% 55%;
+    --navy-light: 213 40% 65%;
+    --gold: 43 80% 60%;
+    --gold-light: 43 85% 70%;
 
-    --sidebar-background: 220 35% 12%;
-    --sidebar-foreground: 40 20% 95%;
-    --sidebar-primary: 175 50% 45%;
-    --sidebar-primary-foreground: 220 35% 10%;
-    --sidebar-accent: 220 30% 20%;
-    --sidebar-accent-foreground: 40 20% 95%;
-    --sidebar-border: 220 25% 22%;
-    --sidebar-ring: 175 50% 45%;
+    --sidebar-background: 220 20% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 0 85% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 20%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 15% 22%;
+    --sidebar-ring: 0 85% 50%;
   }
 }
 
@@ -140,7 +136,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-semibold tracking-tight;
+    @apply font-semibold tracking-tight;
   }
 }
 
@@ -149,78 +145,37 @@
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  .text-gradient-navy {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-navy);
-  }
-
-  .text-gradient-teal {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-teal);
-  }
-
-  .bg-gradient-warm {
-    background-image: var(--gradient-warm);
-  }
-
   .card-elevated {
-    @apply bg-card rounded-xl;
+    @apply bg-card rounded-lg border;
     box-shadow: var(--shadow-md);
   }
 
-  .card-glow {
-    @apply bg-card rounded-xl border border-accent/20;
-    box-shadow: var(--shadow-glow);
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-maroon-light transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-accent text-accent-foreground hover:bg-navy-light transition-colors;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-foreground hover:bg-gold-light transition-colors font-medium;
   }
 }
 
 @layer utilities {
-  .animate-fade-up {
-    animation: fadeUp 0.6s ease-out forwards;
-  }
-
   .animate-fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
+    animation: fadeIn 0.5s ease-out forwards;
   }
 
-  .animate-scale-in {
-    animation: scaleIn 0.5s ease-out forwards;
-  }
-
-  @keyframes fadeUp {
+  @keyframes fadeIn {
     from {
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes scaleIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  .animation-delay-100 { animation-delay: 0.1s; }
-  .animation-delay-200 { animation-delay: 0.2s; }
-  .animation-delay-300 { animation-delay: 0.3s; }
-  .animation-delay-400 { animation-delay: 0.4s; }
-  .animation-delay-500 { animation-delay: 0.5s; }
 }
