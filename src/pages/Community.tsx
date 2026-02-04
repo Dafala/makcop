@@ -3,6 +3,8 @@ import { Users, Building2, GraduationCap, Globe, Mail, ArrowRight, MessageCircle
 import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FeatureCard from "@/components/ui/FeatureCard";
+import partnersGroupPhoto from "@/assets/partners-group-photo.png";
+import webinarMeeting from "@/assets/webinar-meeting.jpg";
 
 const Community = () => {
   const memberTypes = [
@@ -51,14 +53,23 @@ const Community = () => {
       {/* Hero Section */}
       <section className="bg-secondary py-16 md:py-20">
         <div className="container-section">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
-              Join Our Community
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              The Health Data Analytics Community of Practice is a platform for shared learning among 
-              practitioners working to institutionalize routine health data analysis and use across Africa.
-            </p>
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
+                Join Our Community
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                The Health Data Analytics Community of Practice is a platform for shared learning among 
+                practitioners working to institutionalize routine health data analysis and use across Africa.
+              </p>
+            </div>
+            <div className="hidden lg:block">
+              <img 
+                src={partnersGroupPhoto} 
+                alt="Community partners gathering" 
+                className="w-full h-64 object-cover rounded-xl shadow-lg"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -204,34 +215,43 @@ const Community = () => {
             centered
             className="mb-10"
           />
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <div className="bg-card border rounded-xl p-6">
-              <p className="text-muted-foreground italic mb-4">
-                "The quarterly webinars have been invaluable for learning how other countries approach 
-                similar challenges. It's reassuring to know we're not alone in this work."
-              </p>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Users className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <span className="font-medium text-foreground">Health Data Manager</span>
-                  <span className="block text-sm text-muted-foreground">Ministry of Health, Uganda</span>
+          <div className="grid lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="lg:col-span-1">
+              <img 
+                src={webinarMeeting} 
+                alt="Community webinar session" 
+                className="w-full h-full min-h-64 object-cover rounded-xl shadow-lg"
+              />
+            </div>
+            <div className="lg:col-span-2 space-y-6">
+              <div className="bg-card border rounded-xl p-6">
+                <p className="text-muted-foreground italic mb-4">
+                  "The quarterly webinars have been invaluable for learning how other countries approach 
+                  similar challenges. It's reassuring to know we're not alone in this work."
+                </p>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Users className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <span className="font-medium text-foreground">Health Data Manager</span>
+                    <span className="block text-sm text-muted-foreground">Ministry of Health, Uganda</span>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="bg-card border rounded-xl p-6">
-              <p className="text-muted-foreground italic mb-4">
-                "Connecting with peers from other countries has helped us adapt successful practices 
-                to our own context. The community is generous with sharing experiences."
-              </p>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Users className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <span className="font-medium text-foreground">M&E Specialist</span>
-                  <span className="block text-sm text-muted-foreground">Regional Health Bureau, Ethiopia</span>
+              <div className="bg-card border rounded-xl p-6">
+                <p className="text-muted-foreground italic mb-4">
+                  "Connecting with peers from other countries has helped us adapt successful practices 
+                  to our own context. The community is generous with sharing experiences."
+                </p>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Users className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <span className="font-medium text-foreground">M&E Specialist</span>
+                    <span className="block text-sm text-muted-foreground">Regional Health Bureau, Ethiopia</span>
+                  </div>
                 </div>
               </div>
             </div>

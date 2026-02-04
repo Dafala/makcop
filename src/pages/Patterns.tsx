@@ -7,6 +7,7 @@ import ethiopiaPresenter from "@/assets/ethiopia-presenter.jpg";
 import rwandaPresenter from "@/assets/rwanda-presenter.jpg";
 import ugandaPresenter from "@/assets/uganda-presenter.jpg";
 import zimbabwePresenter from "@/assets/zimbabwe-presenter.jpg";
+import africaWebinarMap from "@/assets/africa-webinar-map.png";
 
 const presenterImages: Record<string, string> = {
   ethiopia: ethiopiaPresenter,
@@ -63,14 +64,23 @@ const Patterns = () => {
       {/* Hero Section */}
       <section className="bg-secondary py-16 md:py-20">
         <div className="container-section">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
-              Country Experiences & Patterns
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Real-world examples of how countries are institutionalizing routine data analysis—with 
-              practical patterns you can adapt to your context.
-            </p>
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
+                Country Experiences & Patterns
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Real-world examples of how countries are institutionalizing routine data analysis—with 
+                practical patterns you can adapt to your context.
+              </p>
+            </div>
+            <div className="hidden lg:block">
+              <img 
+                src={africaWebinarMap} 
+                alt="Map showing participating African countries" 
+                className="w-full h-64 object-contain"
+              />
+            </div>
           </div>
         </div>
       </section>
