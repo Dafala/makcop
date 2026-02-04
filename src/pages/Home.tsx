@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FeatureCard from "@/components/ui/FeatureCard";
 import heroImage from "@/assets/hero-africa-network.jpg";
-import webinarImage from "@/assets/webinar-participants.jpg";
+import webinarMapImage from "@/assets/africa-webinar-map.png";
 import profWanyenze from "@/assets/prof-wanyenze.jpg";
 
 const Home = () => {
@@ -165,11 +165,11 @@ const Home = () => {
         <div className="container-section">
           <div className="bg-card border rounded-xl overflow-hidden">
             <div className="flex flex-col lg:flex-row">
-              <div className="lg:w-2/5">
+              <div className="lg:w-2/5 bg-muted/30 flex items-center justify-center p-4">
                 <img 
-                  src={webinarImage} 
-                  alt="Inaugural webinar with 188 participants from 20 countries" 
-                  className="w-full h-64 lg:h-full object-cover"
+                  src={webinarMapImage} 
+                  alt="Africa map showing inaugural webinar with 188 participants across highlighted countries" 
+                  className="w-full h-auto object-contain"
                 />
               </div>
               <div className="flex-1 p-8 md:p-12">
