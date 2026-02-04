@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ResourceCard from "@/components/ui/ResourceCard";
 import { resources } from "@/data/resources";
+import knowledgeData from "@/assets/knowledge-data.jpg";
 
 const Resources = () => {
   const categories = [...new Set(resources.map((r) => r.category))];
@@ -13,14 +14,23 @@ const Resources = () => {
       {/* Hero Section */}
       <section className="bg-secondary py-16 md:py-20">
         <div className="container-section">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
-              Resources
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Tools, templates, and reference materials to support routine health data analysis 
-              and institutionalization efforts.
-            </p>
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
+                Resources
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Tools, templates, and reference materials to support routine health data analysis 
+                and institutionalization efforts.
+              </p>
+            </div>
+            <div className="hidden lg:block">
+              <img 
+                src={knowledgeData} 
+                alt="Data analytics visualization" 
+                className="w-full h-64 object-contain"
+              />
+            </div>
           </div>
         </div>
       </section>

@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone, Send, Building2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/ui/SectionHeader";
+import makerereImage from "@/assets/uganda-meeting.jpg";
 
 const Contact = () => {
   return (
@@ -8,14 +9,23 @@ const Contact = () => {
       {/* Hero Section */}
       <section className="bg-secondary py-16 md:py-20">
         <div className="container-section">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
-              Contact Us
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Get in touch with the CoP Secretariat for inquiries, collaboration opportunities, 
-              or partnership discussions.
-            </p>
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
+                Contact Us
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Get in touch with the CoP Secretariat for inquiries, collaboration opportunities, 
+                or partnership discussions.
+              </p>
+            </div>
+            <div className="hidden lg:block">
+              <img 
+                src={makerereImage} 
+                alt="Makerere University School of Public Health meeting" 
+                className="w-full h-64 object-cover rounded-xl shadow-lg"
+              />
+            </div>
           </div>
         </div>
       </section>

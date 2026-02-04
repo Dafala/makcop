@@ -5,6 +5,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { knowledgeThemes, institutionalizationDefinition, keyLessons, dataTypes } from "@/data/knowledge";
 import knowledgeImage from "@/assets/knowledge-data.jpg";
 import drAlegana from "@/assets/dr-alegana.jpg";
+import introductionHero from "@/assets/introduction-hero.jpg";
 
 const KnowledgeHub = () => {
   return (
@@ -12,14 +13,23 @@ const KnowledgeHub = () => {
       {/* Hero Section */}
       <section className="bg-secondary py-16 md:py-20">
         <div className="container-section">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
-              Knowledge Hub
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Curated articles, briefs, and guidance on institutionalizing routine health data analysis and use—organized 
-              by theme to support your learning journey.
-            </p>
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
+                Knowledge Hub
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Curated articles, briefs, and guidance on institutionalizing routine health data analysis and use—organized 
+                by theme to support your learning journey.
+              </p>
+            </div>
+            <div className="hidden lg:block">
+              <img 
+                src={introductionHero} 
+                alt="Health data analysis workshop" 
+                className="w-full h-64 object-cover rounded-xl shadow-lg"
+              />
+            </div>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { FileText } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PublicationCard from "@/components/ui/PublicationCard";
 import { publications } from "@/data/publications";
+import bulletinCover from "@/assets/bulletin-cover.jpg";
 
 const Publications = () => {
   const [filter, setFilter] = useState<string>("all");
@@ -20,14 +21,23 @@ const Publications = () => {
       {/* Hero Section */}
       <section className="bg-secondary py-16 md:py-20">
         <div className="container-section">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
-              Publications
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Data Analytics Bulletins, reports, briefs, and guides documenting our work on 
-              institutionalizing routine health data analysis and use.
-            </p>
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
+                Publications
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Data Analytics Bulletins, reports, briefs, and guides documenting our work on 
+                institutionalizing routine health data analysis and use.
+              </p>
+            </div>
+            <div className="hidden lg:block">
+              <img 
+                src={bulletinCover} 
+                alt="Data Analytics Bulletin cover" 
+                className="w-full h-64 object-cover rounded-xl shadow-lg"
+              />
+            </div>
           </div>
         </div>
       </section>
