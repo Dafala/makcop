@@ -1,6 +1,7 @@
 import { Target, Users, BookOpen, TrendingUp, Building2, Heart } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FeatureCard from "@/components/ui/FeatureCard";
+import collaborationImage from "@/assets/collaboration-team.jpg";
 
 const AboutCoP = () => {
   const focusAreas = [
@@ -31,14 +32,23 @@ const AboutCoP = () => {
       {/* Hero Section */}
       <section className="bg-secondary py-16 md:py-20">
         <div className="container-section">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
-              About the Community of Practice
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              A sustained platform for peer learning and cross-country exchange, supporting African health systems 
-              to institutionalize routine health data analysis and use.
-            </p>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
+                About the Community of Practice
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                A sustained platform for peer learning and cross-country exchange, supporting African health systems 
+                to institutionalize routine health data analysis and use.
+              </p>
+            </div>
+            <div className="hidden lg:block">
+              <img 
+                src={collaborationImage} 
+                alt="Healthcare data analysts collaborating" 
+                className="w-full h-80 object-cover rounded-xl shadow-lg"
+              />
+            </div>
           </div>
         </div>
       </section>

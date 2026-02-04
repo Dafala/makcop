@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { knowledgeThemes, institutionalizationDefinition } from "@/data/knowledge";
+import knowledgeImage from "@/assets/knowledge-data.jpg";
 
 const KnowledgeHub = () => {
   return (
@@ -25,11 +26,20 @@ const KnowledgeHub = () => {
       {/* Definition Card */}
       <section className="py-12">
         <div className="container-section">
-          <div className="bg-accent text-accent-foreground rounded-xl p-8 md:p-10">
-            <h2 className="text-xl font-semibold mb-4">{institutionalizationDefinition.term}</h2>
-            <p className="text-accent-foreground/90 text-lg leading-relaxed">
-              {institutionalizationDefinition.definition}
-            </p>
+          <div className="bg-accent text-accent-foreground rounded-xl p-8 md:p-10 flex flex-col md:flex-row gap-8 items-center">
+            <div className="flex-1">
+              <h2 className="text-xl font-semibold mb-4">{institutionalizationDefinition.term}</h2>
+              <p className="text-accent-foreground/90 text-lg leading-relaxed">
+                {institutionalizationDefinition.definition}
+              </p>
+            </div>
+            <div className="shrink-0">
+              <img 
+                src={knowledgeImage} 
+                alt="Data analytics visualization" 
+                className="w-48 h-48 object-contain"
+              />
+            </div>
           </div>
         </div>
       </section>
