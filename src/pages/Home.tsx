@@ -3,6 +3,8 @@ import { ArrowRight, Users, BookOpen, Calendar, Globe, TrendingUp, Building2 } f
 import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FeatureCard from "@/components/ui/FeatureCard";
+import heroImage from "@/assets/hero-africa-network.jpg";
+import webinarImage from "@/assets/webinar-meeting.jpg";
 
 const Home = () => {
   const stats = [
@@ -38,8 +40,15 @@ const Home = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative bg-accent text-accent-foreground py-20 md:py-28">
-        <div className="container-section">
+      <section className="relative bg-accent text-accent-foreground py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <img 
+            src={heroImage} 
+            alt="" 
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="container-section relative z-10">
           <div className="max-w-4xl">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight mb-6">
               Institutionalising Routine Health Data Analysis and Use in Africa
@@ -126,9 +135,16 @@ const Home = () => {
       {/* Webinar Highlight */}
       <section className="py-16 md:py-20">
         <div className="container-section">
-          <div className="bg-card border rounded-xl p-8 md:p-12">
-            <div className="flex flex-col md:flex-row md:items-center gap-8">
-              <div className="flex-1">
+          <div className="bg-card border rounded-xl overflow-hidden">
+            <div className="flex flex-col lg:flex-row">
+              <div className="lg:w-2/5">
+                <img 
+                  src={webinarImage} 
+                  alt="Regional webinar with participants from across Africa" 
+                  className="w-full h-64 lg:h-full object-cover"
+                />
+              </div>
+              <div className="flex-1 p-8 md:p-12">
                 <div className="flex items-center gap-2 mb-4">
                   <Calendar className="h-5 w-5 text-gold" />
                   <span className="text-sm font-medium text-gold">Quarterly Webinars</span>
