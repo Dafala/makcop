@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "Home", path: "/" },
-  { label: "About the CoP", path: "/about" },
-  { label: "Knowledge Hub", path: "/knowledge-hub" },
-  { label: "Patterns & Use Cases", path: "/patterns" },
+  { label: "About", path: "/about" },
+  { label: "Knowledge", path: "/knowledge-hub" },
+  { label: "Patterns", path: "/patterns" },
   { label: "Community", path: "/community" },
-  { label: "Events & Webinars", path: "/events" },
+  { label: "Events", path: "/events" },
   { label: "Resources", path: "/resources" },
   { label: "Publications", path: "/publications" },
   { label: "Contact", path: "/contact" },
