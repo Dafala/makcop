@@ -1,389 +1,284 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Clock, Lightbulb, Sparkles, ChevronRight, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, Quote, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { knowledgeThemes, institutionalizationDefinition, keyLessons, dataTypes } from "@/data/knowledge";
 import decisionRoomsModel from "@/assets/decision-rooms-model.png";
 import drAlegana from "@/assets/dr-alegana.jpg";
 import decisionRoomsHero from "@/assets/decision-rooms-hero.png";
-import { motion } from "framer-motion";
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5 }
-};
-
-const stagger = {
-  animate: {
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
 
 const KnowledgeHub = () => {
   return (
-    <div className="overflow-hidden">
-      {/* Hero Section - Modern Creative */}
-      <section className="relative min-h-[70vh] flex items-center">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-navy via-accent to-maroon" />
-        
-        {/* Animated Grid Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
-          }} />
-        </div>
-        
-        {/* Floating Orbs */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-gold/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-maroon/30 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-        
-        <div className="container-section relative z-10 py-20">
-          <motion.div 
-            className="grid lg:grid-cols-2 gap-16 items-center"
-            initial="initial"
-            animate="animate"
-            variants={stagger}
-          >
-            <motion.div variants={fadeInUp}>
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-sm text-white/90 mb-6">
-                <Sparkles className="h-4 w-4 text-gold" />
-                <span>Curated Learning Resources</span>
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                Knowledge
-                <span className="block bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent">
-                  Hub
-                </span>
-              </h1>
-              <p className="text-xl text-white/80 mb-8 max-w-xl leading-relaxed">
-                Explore curated insights on institutionalizing routine health data analysis—organized by theme to accelerate your learning journey.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Button size="lg" className="bg-gold text-foreground hover:bg-gold-light rounded-full px-8">
-                  <BookOpen className="mr-2 h-5 w-5" />
-                  Start Exploring
-                </Button>
-              </div>
-            </motion.div>
-            
-            <motion.div 
-              variants={fadeInUp}
-              className="hidden lg:flex justify-center"
-            >
-              <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-r from-gold/20 to-maroon/20 rounded-3xl blur-2xl" />
-                <img 
-                  src={decisionRoomsHero} 
-                  alt="Decision Rooms Model" 
-                  className="relative w-full max-w-md bg-white/95 backdrop-blur-sm rounded-2xl p-6 shadow-2xl"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Definition Card - Glassmorphism Style */}
-      <section className="py-20 bg-background">
+    <div className="bg-background">
+      {/* Editorial Hero */}
+      <section className="border-b">
         <div className="container-section">
-          <motion.div 
-            className="relative overflow-hidden rounded-3xl"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {/* Background Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-accent via-navy to-accent" />
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvZz48L3N2Zz4=')] opacity-50" />
-            
-            <div className="relative p-8 md:p-12 lg:p-16">
-              <div className="flex flex-col lg:flex-row gap-10 items-center">
-                {/* Left - Avatar */}
-                <div className="shrink-0">
-                  <div className="relative">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-gold to-maroon rounded-full blur-md opacity-60" />
-                    <img 
-                      src={drAlegana} 
-                      alt="Dr. Victor Alegana" 
-                      className="relative w-28 h-28 rounded-full object-cover ring-4 ring-white/20"
-                    />
-                  </div>
-                </div>
-                
-                {/* Center - Quote */}
-                <div className="flex-1 text-center lg:text-left">
-                  <div className="inline-flex items-center gap-2 text-gold text-sm font-medium mb-4">
-                    <Zap className="h-4 w-4" />
-                    Key Definition
-                  </div>
-                  <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                    {institutionalizationDefinition.term}
-                  </h2>
-                  <p className="text-lg text-white/90 leading-relaxed mb-4">
-                    "{institutionalizationDefinition.definition}"
-                  </p>
-                  <p className="text-white/70 mb-4">
-                    {institutionalizationDefinition.additionalContext}
-                  </p>
-                  <div className="text-sm text-gold font-medium">
-                    — {institutionalizationDefinition.source}
-                  </div>
-                </div>
-                
-                {/* Right - Model Image */}
-                <div className="shrink-0 hidden md:block">
-                  <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4">
-                    <img 
-                      src={decisionRoomsModel} 
-                      alt="Decision Rooms Model" 
-                      className="w-48 h-auto"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Key Lessons - Modern Cards */}
-      <section className="py-20 bg-secondary">
-        <div className="container-section">
-          <motion.div 
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="inline-flex items-center gap-2 bg-maroon/10 rounded-full px-4 py-2 text-sm text-maroon font-medium mb-4">
-              <Lightbulb className="h-4 w-4" />
-              Community Insights
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Eight Key Lessons
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Strategic insights from country experiences, expert reflections, and panel discussions.
-            </p>
-          </motion.div>
+          <div className="py-8 border-b">
+            <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+              Health Data Analytics Community of Practice
+            </span>
+          </div>
           
-          <motion.div 
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {keyLessons.map((lesson, index) => (
-              <motion.div 
-                key={lesson.id}
-                variants={fadeInUp}
-                className="group relative bg-card rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border"
-              >
-                {/* Accent Line */}
-                <div className="absolute top-0 left-6 right-6 h-1 bg-gradient-to-r from-maroon via-gold to-navy rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                
-                {/* Number Badge */}
-                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-maroon to-navy text-white font-bold text-lg mb-4">
-                  {index + 1}
-                </div>
-                
-                <h3 className="font-semibold text-foreground mb-3 group-hover:text-maroon transition-colors">
-                  {lesson.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {lesson.description}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* What Data Matter - Creative Grid */}
-      <section className="py-20 bg-background">
-        <div className="container-section">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <div className="inline-flex items-center gap-2 bg-navy/10 rounded-full px-4 py-2 text-sm text-navy font-medium mb-4">
-                <Zap className="h-4 w-4" />
-                Data Sources
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                What Data <span className="text-maroon">Matter?</span>
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8">
-                Effective decision-making draws on multiple data sources. The greatest value of routine data lies at 
-                <strong className="text-foreground"> district level</strong>, where decisions directly affect service delivery and community outcomes.
+          <div className="grid lg:grid-cols-12 gap-0">
+            {/* Left Column - Title */}
+            <div className="lg:col-span-7 py-16 lg:py-24 lg:pr-16 lg:border-r">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-foreground leading-[1.1] mb-8">
+                Knowledge
+                <span className="block font-serif italic text-maroon">Hub</span>
+              </h1>
+              <p className="text-xl text-muted-foreground leading-relaxed max-w-xl font-light">
+                Curated articles, briefs, and guidance on institutionalizing routine health data analysis and use.
               </p>
-            </motion.div>
+            </div>
             
-            <motion.div 
-              className="space-y-4"
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={stagger}
-            >
-              {dataTypes.map((dataType, index) => (
-                <motion.div 
-                  key={index}
-                  variants={fadeInUp}
-                  className="group flex items-center gap-4 p-4 bg-card rounded-xl border hover:border-gold hover:shadow-md transition-all cursor-pointer"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold/20 to-maroon/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Lightbulb className="h-6 w-6 text-gold" />
-                  </div>
-                  <span className="text-foreground font-medium">{dataType}</span>
-                  <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto group-hover:text-gold group-hover:translate-x-1 transition-all" />
-                </motion.div>
-              ))}
-            </motion.div>
+            {/* Right Column - Featured Image */}
+            <div className="lg:col-span-5 py-16 lg:py-24 lg:pl-16 flex items-center justify-center">
+              <img 
+                src={decisionRoomsHero} 
+                alt="Decision Rooms Model" 
+                className="w-full max-w-sm"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Themes - Modern Bento Grid */}
-      <section className="py-20 bg-secondary">
+      {/* Quote Section - Editorial Style */}
+      <section className="py-20 md:py-28 bg-muted/30">
         <div className="container-section">
-          <motion.div 
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="inline-flex items-center gap-2 bg-gold/10 rounded-full px-4 py-2 text-sm text-gold font-medium mb-4">
-              <BookOpen className="h-4 w-4" />
-              Learning Paths
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Explore by Theme
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Dive into curated content organized around key topics in health data institutionalization.
-            </p>
-          </motion.div>
-          
-          <motion.div 
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {knowledgeThemes.map((theme, idx) => {
-              const Icon = theme.icon;
-              const colors = [
-                'from-maroon to-maroon-light',
-                'from-navy to-navy-light',
-                'from-gold to-gold-light',
-                'from-accent to-navy',
-                'from-maroon to-gold',
-                'from-navy to-maroon'
-              ];
-              
-              return (
-                <motion.div 
-                  key={theme.id}
-                  variants={fadeInUp}
-                  className="group relative bg-card rounded-2xl overflow-hidden border hover:shadow-xl transition-all duration-300"
-                >
-                  {/* Header with Gradient */}
-                  <div className={`h-32 bg-gradient-to-br ${colors[idx % colors.length]} p-6 relative overflow-hidden`}>
-                    <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full" />
-                    <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-white/5 rounded-full" />
-                    <div className="relative">
-                      <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-3">
-                        <Icon className="h-7 w-7 text-white" />
-                      </div>
-                      <h3 className="text-lg font-bold text-white line-clamp-1">{theme.title}</h3>
-                    </div>
-                  </div>
-                  
-                  {/* Content */}
-                  <div className="p-6">
-                    <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
-                      {theme.description}
+          <div className="max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-12 gap-8 items-start">
+              {/* Author Photo */}
+              <div className="md:col-span-3">
+                <div className="sticky top-24">
+                  <img 
+                    src={drAlegana} 
+                    alt="Dr. Victor Alegana" 
+                    className="w-full aspect-[3/4] object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                  />
+                  <div className="mt-4 space-y-1">
+                    <p className="text-sm font-medium text-foreground">Dr. Victor Alegana</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Lead Spatial Epidemiologist, WHO Africa
                     </p>
-                    
-                    <div className="space-y-2">
-                      {theme.articles.slice(0, 2).map((article) => (
-                        <div
-                          key={article.id}
-                          className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors cursor-pointer group/article"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center shrink-0">
-                            <BookOpen className="h-4 w-4 text-muted-foreground" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h4 className="text-sm font-medium text-foreground line-clamp-1 group-hover/article:text-maroon transition-colors">
-                              {article.title}
-                            </h4>
-                            <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                              <Clock className="h-3 w-3" />
-                              {article.readTime}
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    
-                    {theme.articles.length > 2 && (
-                      <button className="mt-4 text-sm text-maroon font-medium flex items-center gap-1 hover:gap-2 transition-all">
-                        +{theme.articles.length - 2} more articles
-                        <ArrowRight className="h-4 w-4" />
-                      </button>
-                    )}
                   </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
+                </div>
+              </div>
+              
+              {/* Quote Content */}
+              <div className="md:col-span-9 md:pl-8 md:border-l">
+                <Quote className="h-12 w-12 text-maroon/20 mb-6" />
+                <h2 className="text-2xl md:text-3xl font-light text-foreground mb-6 leading-relaxed">
+                  {institutionalizationDefinition.term}
+                </h2>
+                <p className="text-lg md:text-xl text-foreground/80 leading-relaxed mb-8 font-serif italic">
+                  "{institutionalizationDefinition.definition}"
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  {institutionalizationDefinition.additionalContext}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* CTA - Modern Gradient */}
-      <section className="py-20 relative overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-maroon via-accent to-navy" />
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-gold/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
-        </div>
-        
-        <div className="container-section relative z-10">
-          <motion.div 
-            className="text-center max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <Sparkles className="h-8 w-8 text-gold" />
+      {/* Key Lessons - Magazine Grid */}
+      <section className="py-20 md:py-28 border-b">
+        <div className="container-section">
+          {/* Section Header */}
+          <div className="flex items-center gap-4 mb-16">
+            <Minus className="h-8 w-px bg-maroon" />
+            <div>
+              <span className="text-xs uppercase tracking-[0.3em] text-maroon block mb-2">
+                Strategic Insights
+              </span>
+              <h2 className="text-3xl md:text-4xl font-light text-foreground">
+                Eight Key Lessons
+              </h2>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          </div>
+          
+          {/* Two Column Editorial Layout */}
+          <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
+            {keyLessons.map((lesson, index) => (
+              <article key={lesson.id} className="group">
+                <div className="flex items-baseline gap-4 mb-4">
+                  <span className="text-6xl font-extralight text-muted-foreground/30 tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="flex-1 border-t border-border pt-4">
+                    <h3 className="text-lg font-medium text-foreground group-hover:text-maroon transition-colors leading-snug">
+                      {lesson.title}
+                    </h3>
+                  </div>
+                </div>
+                <p className="text-muted-foreground leading-relaxed pl-20">
+                  {lesson.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Data Types - Minimal List */}
+      <section className="py-20 md:py-28 bg-accent text-accent-foreground">
+        <div className="container-section">
+          <div className="grid lg:grid-cols-2 gap-16">
+            <div>
+              <span className="text-xs uppercase tracking-[0.3em] text-gold block mb-6">
+                Data Sources
+              </span>
+              <h2 className="text-3xl md:text-4xl font-light mb-6 leading-tight">
+                What Data Matter?
+              </h2>
+              <p className="text-accent-foreground/70 leading-relaxed text-lg">
+                Effective decision-making draws on multiple data sources. The greatest value of routine data lies at 
+                <strong className="text-accent-foreground"> district level</strong>, where decisions directly affect service delivery.
+              </p>
+            </div>
+            
+            <div className="space-y-0">
+              {dataTypes.map((dataType, index) => (
+                <div 
+                  key={index}
+                  className="flex items-center gap-6 py-5 border-b border-accent-foreground/10 group cursor-pointer"
+                >
+                  <span className="text-sm text-gold font-mono">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-lg text-accent-foreground group-hover:text-gold transition-colors">
+                    {dataType}
+                  </span>
+                  <ArrowRight className="h-4 w-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity text-gold" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Themes - Editorial Cards */}
+      <section className="py-20 md:py-28">
+        <div className="container-section">
+          {/* Section Header */}
+          <div className="flex items-end justify-between mb-16 pb-8 border-b">
+            <div>
+              <span className="text-xs uppercase tracking-[0.3em] text-maroon block mb-2">
+                Learning Paths
+              </span>
+              <h2 className="text-3xl md:text-4xl font-light text-foreground">
+                Explore by Theme
+              </h2>
+            </div>
+            <p className="text-muted-foreground max-w-md text-right hidden md:block">
+              Dive into curated content organized around key topics in health data institutionalization.
+            </p>
+          </div>
+          
+          {/* Theme Grid */}
+          <div className="space-y-0">
+            {knowledgeThemes.map((theme, idx) => {
+              const Icon = theme.icon;
+              return (
+                <article 
+                  key={theme.id}
+                  className="group grid md:grid-cols-12 gap-8 py-12 border-b hover:bg-muted/30 transition-colors -mx-8 px-8"
+                >
+                  {/* Number & Icon */}
+                  <div className="md:col-span-1 flex items-start gap-4">
+                    <span className="text-4xl font-extralight text-muted-foreground/30 tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  
+                  {/* Title & Description */}
+                  <div className="md:col-span-4">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Icon className="h-5 w-5 text-maroon" />
+                      <h3 className="text-xl font-medium text-foreground group-hover:text-maroon transition-colors">
+                        {theme.title}
+                      </h3>
+                    </div>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {theme.description}
+                    </p>
+                  </div>
+                  
+                  {/* Articles */}
+                  <div className="md:col-span-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {theme.articles.map((article) => (
+                      <div
+                        key={article.id}
+                        className="group/article cursor-pointer"
+                      >
+                        <h4 className="text-sm font-medium text-foreground mb-2 group-hover/article:text-maroon transition-colors leading-snug">
+                          {article.title}
+                        </h4>
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                          <Clock className="h-3 w-3" />
+                          {article.readTime}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Decision Rooms Model */}
+      <section className="py-20 md:py-28 bg-muted/30 border-y">
+        <div className="container-section">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <span className="text-xs uppercase tracking-[0.3em] text-maroon block mb-6">
+                Framework
+              </span>
+              <h2 className="text-3xl md:text-4xl font-light text-foreground mb-6 leading-tight">
+                Decision Rooms Model
+              </h2>
+              <p className="text-muted-foreground leading-relaxed text-lg mb-8">
+                A conceptual framework for understanding how routine data flows through different decision-making 
+                spaces—from data generation at facility level to strategic planning at national level.
+              </p>
+              <Button variant="outline" className="rounded-none border-foreground text-foreground hover:bg-foreground hover:text-background">
+                Learn More
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+            <div className="flex justify-center">
+              <img 
+                src={decisionRoomsModel} 
+                alt="Decision Rooms Model" 
+                className="w-full max-w-md"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA - Minimal Editorial */}
+      <section className="py-20 md:py-28">
+        <div className="container-section">
+          <div className="max-w-3xl mx-auto text-center">
+            <BookOpen className="h-10 w-10 text-maroon mx-auto mb-8" />
+            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-6">
               Have Knowledge to Share?
             </h2>
-            <p className="text-lg text-white/80 mb-8">
+            <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
               The Knowledge Hub grows through community contributions. If you have experiences, case studies, 
               or guidance that could benefit others, we'd love to hear from you.
             </p>
-            <Button size="lg" className="bg-gold text-foreground hover:bg-gold-light rounded-full px-8" asChild>
+            <Button size="lg" className="rounded-none bg-maroon hover:bg-maroon-light text-primary-foreground px-12" asChild>
               <Link to="/contact">
-                Contribute to the Knowledge Hub
-                <ArrowRight className="ml-2 h-5 w-5" />
+                Contribute
+                <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>
