@@ -1,282 +1,456 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Users, BookOpen, Calendar, Globe, TrendingUp, Building2, Quote } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Users, BookOpen, Calendar, Globe, TrendingUp, Building2, Quote, ChevronRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import SectionHeader from "@/components/ui/SectionHeader";
-import FeatureCard from "@/components/ui/FeatureCard";
 import heroImage from "@/assets/hero-africa-network.jpg";
 import webinarMapImage from "@/assets/africa-webinar-map.png";
 import profWanyenze from "@/assets/prof-wanyenze.png";
 
 const Home = () => {
   const stats = [
-    { value: "20+", label: "Countries Represented" },
-    { value: "188", label: "Inaugural Webinar Participants" },
-    { value: "1,500+", label: "Health Staff Trained" },
-    { value: "12", label: "Partner Countries" },
+    { value: "20+", label: "Countries", accent: "maroon" },
+    { value: "188", label: "Participants", accent: "navy" },
+    { value: "1,500+", label: "Trained", accent: "gold" },
+    { value: "12", label: "Partners", accent: "maroon" },
   ];
 
   const features = [
     {
       icon: Building2,
-      title: "Governance & Leadership",
-      description: "Institutionalization is a governance and leadership challenge, not a technical fix.",
+      title: "Governance",
+      subtitle: "& Leadership",
+      description: "Institutionalization is a governance challenge, not a technical fix.",
+      color: "from-maroon to-maroon-light",
     },
     {
       icon: TrendingUp,
-      title: "Routine Data Analysis",
-      description: "Building capacity for regular analysis of health data using DHIS2 and related tools.",
+      title: "Routine",
+      subtitle: "Analysis",
+      description: "Building capacity for regular health data analysis using DHIS2.",
+      color: "from-navy to-navy-light",
     },
     {
       icon: Users,
-      title: "Peer Learning",
-      description: "Cross-country exchange of experiences and best practices in data-driven decision making.",
+      title: "Peer",
+      subtitle: "Learning",
+      description: "Cross-country exchange of best practices in decision making.",
+      color: "from-gold to-gold-light",
     },
     {
       icon: Globe,
-      title: "Regional Collaboration",
-      description: "Connecting health systems across Africa to accelerate progress in data use.",
+      title: "Regional",
+      subtitle: "Collaboration",
+      description: "Connecting health systems across Africa to accelerate progress.",
+      color: "from-maroon to-navy",
     },
   ];
 
   return (
-    <div>
+    <div className="bg-background">
       {/* Hero Section */}
-      <section className="relative bg-accent text-accent-foreground py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <img 
-            src={heroImage} 
-            alt="" 
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="container-section relative z-10">
-          <div className="max-w-4xl">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight mb-6">
-              Institutionalising Routine Health Data Analysis and Use in Africa
-            </h1>
-            <p className="text-lg md:text-xl text-accent-foreground/90 mb-4 max-w-3xl">
-              Across Africa, countries have made significant investments in routine health information systems. 
-              Yet a persistent challenge remains: <strong>data are still not consistently translated into action.</strong>
-            </p>
-            <p className="text-lg text-accent-foreground/80 mb-8 max-w-3xl">
-              How do we move from data availability to data use that is routine, trusted, and sustainable—beyond projects and donor cycles?
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="bg-gold text-foreground hover:bg-gold-light" asChild>
-                <Link to="/community">
-                  Join the Community
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" className="border-accent-foreground/30 text-accent-foreground hover:bg-accent-foreground/10" asChild>
-                <Link to="/knowledge-hub">
-                  <BookOpen className="mr-2 h-5 w-5" />
-                  Explore the Knowledge Hub
-                </Link>
-              </Button>
-            </div>
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+        {/* Background layers */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary" />
+          <div className="absolute right-0 top-0 w-1/2 h-full opacity-10">
+            <img src={heroImage} alt="" className="w-full h-full object-cover" />
           </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-transparent" />
         </div>
-      </section>
 
-      {/* Stats Section */}
-      <section className="py-12 bg-gradient-to-r from-maroon/5 via-secondary to-navy/5">
-        <div className="container-section">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="text-3xl md:text-4xl font-semibold text-maroon">{stat.value}</div>
-                <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
+        {/* Large typographic watermark */}
+        <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[20vw] font-serif font-bold text-muted/5 select-none leading-none">
+          DATA
+        </div>
+
+        {/* Decorative elements */}
+        <div className="absolute top-20 left-10 w-64 h-64 bg-gradient-to-br from-maroon/10 to-transparent rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-tl from-navy/10 to-transparent rounded-full blur-3xl" />
+
+        <div className="container-section relative z-10 py-20">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            <motion.div 
+              className="lg:col-span-7"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              {/* Floating badge */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.3 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/10 border border-gold/20 mb-8"
+              >
+                <Sparkles className="w-4 h-4 text-gold" />
+                <span className="text-sm font-medium text-foreground">Community of Practice</span>
+              </motion.div>
+
+              {/* Main title with mixed typography */}
+              <h1 className="mb-8">
+                <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+                  Institutionalising
+                </span>
+                <span className="block text-3xl md:text-4xl lg:text-5xl font-serif italic text-muted-foreground mt-2">
+                  Routine Health Data
+                </span>
+                <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-2">
+                  Analysis <span className="text-primary">&</span> Use
+                </span>
+                <span className="block text-xl md:text-2xl font-medium text-muted-foreground mt-4">
+                  in Africa
+                </span>
+              </h1>
+
+              <p className="text-lg text-muted-foreground max-w-xl mb-8 leading-relaxed">
+                Across Africa, countries have made significant investments in routine health information systems. 
+                Yet a persistent challenge remains: <span className="text-foreground font-medium">data are still not 
+                consistently translated into action.</span>
+              </p>
+
+              <div className="flex flex-wrap gap-4">
+                <Button size="lg" className="bg-primary text-primary-foreground hover:bg-maroon-light group" asChild>
+                  <Link to="/community">
+                    Join the Community
+                    <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </Button>
+                <Button size="lg" variant="outline" className="group" asChild>
+                  <Link to="/knowledge-hub">
+                    <BookOpen className="mr-2 h-5 w-5" />
+                    Explore Knowledge
+                    <ChevronRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </Button>
               </div>
-            ))}
+            </motion.div>
+
+            {/* Stats column */}
+            <motion.div 
+              className="lg:col-span-5"
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <div className="grid grid-cols-2 gap-4">
+                {stats.map((stat, index) => (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 + index * 0.1 }}
+                    className="relative group"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-card to-secondary rounded-2xl transform group-hover:scale-105 transition-transform duration-300" />
+                    <div className="relative p-6 text-center">
+                      <div className={`text-4xl md:text-5xl font-bold ${
+                        stat.accent === 'maroon' ? 'text-primary' : 
+                        stat.accent === 'navy' ? 'text-accent' : 'text-gold'
+                      }`}>
+                        {stat.value}
+                      </div>
+                      <div className="text-sm text-muted-foreground mt-2 font-medium uppercase tracking-wide">
+                        {stat.label}
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* Quote Section */}
-      <section className="py-16 md:py-20">
-        <div className="container-section">
-          <div className="max-w-4xl mx-auto bg-card border rounded-xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center">
+      <section className="py-24 bg-accent text-accent-foreground relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-0 left-0 text-[40vw] font-serif leading-none">"</div>
+        </div>
+        
+        <div className="container-section relative z-10">
+          <motion.div 
+            className="max-w-5xl mx-auto flex flex-col md:flex-row gap-10 items-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
             <div className="shrink-0">
-              <img 
-                src={profWanyenze} 
-                alt="Prof. Rhoda Wanyenze" 
-                className="w-32 h-32 rounded-full object-cover border-4 border-gold"
-              />
-            </div>
-            <div className="flex-1">
-              <Quote className="h-8 w-8 text-gold mb-4" />
-              <blockquote className="text-lg md:text-xl text-foreground italic mb-4">
-                "Institutionalization is not a technical fix, but a systemic transformation involving leadership, governance, culture, and accountability."
-              </blockquote>
-              <div className="text-sm text-muted-foreground">
-                <strong className="text-foreground">Prof. Rhoda Wanyenze</strong><br />
-                Dean, Makerere University School of Public Health
+              <div className="relative">
+                <div className="absolute -inset-2 bg-gradient-to-br from-gold to-gold-light rounded-full blur-lg opacity-30" />
+                <img 
+                  src={profWanyenze} 
+                  alt="Prof. Rhoda Wanyenze" 
+                  className="relative w-40 h-40 rounded-full object-cover border-4 border-gold"
+                />
               </div>
             </div>
-          </div>
+            <div className="flex-1 text-center md:text-left">
+              <Quote className="h-10 w-10 text-gold mb-6 mx-auto md:mx-0" />
+              <blockquote className="text-2xl md:text-3xl font-serif italic leading-relaxed mb-6">
+                "Institutionalization is not a technical fix, but a systemic transformation involving 
+                leadership, governance, culture, and accountability."
+              </blockquote>
+              <div>
+                <div className="font-semibold text-lg">Prof. Rhoda Wanyenze</div>
+                <div className="text-accent-foreground/70">Dean, Makerere University School of Public Health</div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Challenge Section */}
-      <section className="py-16 md:py-20 bg-navy/5">
-        <div className="container-section">
-          <div className="max-w-3xl mx-auto text-center">
-            <SectionHeader
-              title="The Challenge"
-              subtitle="Too often, routine health data are used primarily for upward reporting rather than for planning, supervision, resource allocation, and service improvement."
-              centered
-            />
-            <p className="text-muted-foreground mt-6">
-              Where data use does occur, it is frequently driven by short-term projects or external technical assistance, 
-              rather than embedded within routine government systems. Several ongoing issues make it hard to use data 
-              effectively, such as having different reporting systems that don't work well together, not enough checks 
-              on the data's accuracy, and a lack of skills in managing, analyzing, and presenting data—especially at 
-              sub-national levels.
-            </p>
+      <section className="py-24 relative">
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 text-[15vw] font-bold text-muted/5 -rotate-90 origin-left">
+          CHALLENGE
+        </div>
+        
+        <div className="container-section relative z-10">
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <span className="text-sm font-medium text-primary uppercase tracking-widest">The Problem</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4 mb-6">
+                Data <span className="font-serif italic text-muted-foreground">without</span> Action
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+                Too often, routine health data are used primarily for upward reporting rather than for 
+                planning, supervision, resource allocation, and service improvement.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {[
+                { number: "01", title: "Fragmented Systems", desc: "Different reporting systems that don't integrate well together" },
+                { number: "02", title: "Quality Gaps", desc: "Insufficient checks on data accuracy and completeness" },
+                { number: "03", title: "Skills Shortage", desc: "Lack of capacity in managing, analyzing, and presenting data" },
+              ].map((item, index) => (
+                <motion.div
+                  key={item.number}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="relative"
+                >
+                  <div className="text-7xl font-bold text-muted/10 absolute -top-6 -left-2">{item.number}</div>
+                  <div className="relative pt-8 pl-4">
+                    <h3 className="text-xl font-semibold text-foreground mb-2">{item.title}</h3>
+                    <p className="text-muted-foreground">{item.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-16 md:py-20">
+      {/* Focus Areas */}
+      <section className="py-24 bg-secondary">
         <div className="container-section">
-          <SectionHeader
-            title="Our Focus Areas"
-            subtitle="Supporting health systems to embed routine data analysis into governance, planning, and accountability processes."
-            centered
-            className="mb-12"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature) => (
-              <FeatureCard
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="text-sm font-medium text-gold uppercase tracking-widest">What We Do</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4">
+              Our Focus <span className="font-serif italic text-muted-foreground">Areas</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((feature, index) => (
+              <motion.div
                 key={feature.title}
-                icon={feature.icon}
-                title={feature.title}
-                description={feature.description}
-              />
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="group relative"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" 
+                  style={{ backgroundImage: `linear-gradient(to bottom right, hsl(var(--${feature.color.includes('maroon') ? 'maroon' : feature.color.includes('navy') ? 'navy' : 'gold'}) / 0.1), transparent)` }} 
+                />
+                <div className="relative bg-card border rounded-2xl p-8 h-full hover:border-primary/30 transition-colors">
+                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-6`}>
+                    <feature.icon className="w-7 h-7 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-foreground">
+                    {feature.title}
+                    <span className="block text-lg font-serif italic text-muted-foreground">{feature.subtitle}</span>
+                  </h3>
+                  <p className="text-muted-foreground mt-4">{feature.description}</p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Webinar Highlight */}
-      <section className="py-16 md:py-20 bg-secondary">
+      <section className="py-24">
         <div className="container-section">
-          <div className="bg-card border rounded-xl overflow-hidden">
-            <div className="flex flex-col lg:flex-row">
-              <div className="lg:w-2/5 bg-muted/30 flex items-center justify-center p-4">
-                <img 
-                  src={webinarMapImage} 
-                  alt="Africa map showing inaugural webinar with 188 participants across highlighted countries" 
-                  className="w-full h-auto object-contain"
-                />
-              </div>
-              <div className="flex-1 p-8 md:p-12">
-                <div className="flex items-center gap-2 mb-4">
-                  <Calendar className="h-5 w-5 text-gold" />
-                  <span className="text-sm font-medium text-gold">28 November 2025</span>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative rounded-3xl overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-navy via-accent to-navy" />
+            <div className="absolute inset-0 opacity-20">
+              <img src={webinarMapImage} alt="" className="w-full h-full object-cover" />
+            </div>
+            
+            <div className="relative p-8 md:p-16 text-accent-foreground">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/20 border border-gold/30 mb-6">
+                    <Calendar className="w-4 h-4 text-gold" />
+                    <span className="text-sm font-medium">28 November 2025</span>
+                  </div>
+                  
+                  <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                    Inaugural Regional
+                    <span className="block font-serif italic text-gold mt-2">Webinar</span>
+                  </h2>
+                  
+                  <p className="text-lg text-accent-foreground/80 mb-8">
+                    Makerere University School of Public Health hosted the inaugural webinar on the 
+                    institutionalization of routine health data analytics and use in Africa.
+                  </p>
+
+                  <div className="flex flex-wrap gap-6 mb-8">
+                    <div className="flex items-center gap-2">
+                      <Users className="w-5 h-5 text-gold" />
+                      <span className="font-semibold">188</span>
+                      <span className="text-accent-foreground/70">participants</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Globe className="w-5 h-5 text-gold" />
+                      <span className="font-semibold">20</span>
+                      <span className="text-accent-foreground/70">countries</span>
+                    </div>
+                  </div>
+
+                  <Button size="lg" className="bg-gold text-foreground hover:bg-gold-light" asChild>
+                    <Link to="/events">
+                      View All Events
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
+                  </Button>
                 </div>
-                <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
-                  Inaugural Regional Webinar
-                </h2>
-                <p className="text-muted-foreground mb-6">
-                  Makerere University School of Public Health hosted the inaugural webinar on the institutionalization 
-                  of routine health data analytics and use in Africa, bringing together 188 participants from 20 countries. 
-                  Participants represented Ministries of Health, national health programmes, universities, implementing 
-                  partners, WHO, and the Global Fund.
-                </p>
-                <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-6">
-                  <span className="flex items-center gap-1">
-                    <Users className="h-4 w-4" />
-                    188 participants
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Globe className="h-4 w-4" />
-                    20 countries represented
-                  </span>
+
+                <div className="hidden lg:block">
+                  <img 
+                    src={webinarMapImage} 
+                    alt="Africa map showing participating countries" 
+                    className="w-full h-auto drop-shadow-2xl"
+                  />
                 </div>
-                <Button asChild>
-                  <Link to="/events">
-                    View All Events
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* PERSuADE Legacy */}
-      <section className="py-16 md:py-20">
+      <section className="py-24 bg-secondary">
         <div className="container-section">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <SectionHeader
-                title="Building on PERSuADE"
-                subtitle="The Community of Practice continues the momentum from a landmark regional initiative."
-              />
-              <p className="text-muted-foreground mt-6 mb-6">
-                The PERSuADE project (2018-2023), funded by the Global Fund, brought together 12 universities and 
-                12 Ministries of Health across Eastern and Southern Africa to strengthen analytical capacity and 
-                promote systematic use of data in national health programmes.
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <span className="text-sm font-medium text-primary uppercase tracking-widest">Our Foundation</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4 mb-6">
+                Building on
+                <span className="block font-serif italic text-muted-foreground">PERSuADE</span>
+              </h2>
+              
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+                The PERSuADE project (2018-2023), funded by the Global Fund, brought together 12 universities 
+                and 12 Ministries of Health across Eastern and Southern Africa to strengthen analytical 
+                capacity and promote systematic use of data in national health programmes.
               </p>
+
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-secondary rounded-lg p-4 text-center">
-                  <div className="text-2xl font-semibold text-maroon">1,500+</div>
-                  <div className="text-sm text-muted-foreground">Health staff trained</div>
-                </div>
-                <div className="bg-secondary rounded-lg p-4 text-center">
-                  <div className="text-2xl font-semibold text-navy">80+</div>
-                  <div className="text-sm text-muted-foreground">Analytical outputs</div>
-                </div>
-                <div className="bg-secondary rounded-lg p-4 text-center">
-                  <div className="text-2xl font-semibold text-maroon">7</div>
-                  <div className="text-sm text-muted-foreground">National Strategic Plans informed</div>
-                </div>
-                <div className="bg-secondary rounded-lg p-4 text-center">
-                  <div className="text-2xl font-semibold text-navy">5</div>
-                  <div className="text-sm text-muted-foreground">Maturity Index pilots</div>
-                </div>
+                {[
+                  { value: "1,500+", label: "Health staff trained" },
+                  { value: "80+", label: "Analytical outputs" },
+                  { value: "7", label: "Strategic plans informed" },
+                  { value: "5", label: "Maturity pilots" },
+                ].map((stat) => (
+                  <div key={stat.label} className="bg-card border rounded-xl p-4">
+                    <div className="text-2xl font-bold text-primary">{stat.value}</div>
+                    <div className="text-sm text-muted-foreground">{stat.label}</div>
+                  </div>
+                ))}
               </div>
-            </div>
-            <div className="bg-gradient-to-br from-navy to-maroon text-accent-foreground rounded-xl p-8">
-              <h3 className="text-xl font-semibold mb-4">What We Learned</h3>
-              <p className="text-accent-foreground/90 mb-4">
-                PERSuADE's key insight was that while technical skills are necessary, they are not sufficient. 
-                Institutionalization—embedding data use in governance structures, leadership practices, and 
-                organizational culture—is essential for lasting impact.
-              </p>
-              <Button variant="outline" className="border-accent-foreground/30 text-accent-foreground hover:bg-accent-foreground/10" asChild>
-                <Link to="/about">
-                  Read the Full Story
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <div className="absolute -inset-4 bg-gradient-to-br from-maroon/20 to-navy/20 rounded-3xl blur-2xl" />
+              <div className="relative bg-gradient-to-br from-maroon to-navy rounded-3xl p-10 text-accent-foreground">
+                <h3 className="text-2xl font-bold mb-6">What We Learned</h3>
+                <p className="text-lg text-accent-foreground/90 mb-8 leading-relaxed">
+                  PERSuADE's key insight was that while technical skills are necessary, they are not sufficient. 
+                  Institutionalization—embedding data use in governance structures, leadership practices, and 
+                  organizational culture—is essential for lasting impact.
+                </p>
+                <Button variant="outline" className="border-accent-foreground/30 text-accent-foreground hover:bg-accent-foreground/10" asChild>
+                  <Link to="/about">
+                    Read the Full Story
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-20 bg-primary text-primary-foreground">
-        <div className="container-section text-center">
-          <h2 className="text-2xl md:text-3xl font-semibold mb-4">
-            Ready to Join the Community?
-          </h2>
-          <p className="text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-            Connect with health data practitioners across Africa and be part of the movement to 
-            institutionalize routine health data analysis and use.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="bg-gold text-foreground hover:bg-gold-light" asChild>
-              <Link to="/community">Join the Community</Link>
-            </Button>
-            <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" asChild>
-              <Link to="/publications">View Publications</Link>
-            </Button>
-          </div>
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-maroon via-primary to-maroon" />
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 right-0 text-[30vw] font-bold leading-none">JOIN</div>
+        </div>
+        
+        <div className="container-section relative z-10 text-center text-primary-foreground">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Ready to Join the
+              <span className="block font-serif italic text-gold mt-2">Community?</span>
+            </h2>
+            <p className="text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto">
+              Connect with health data practitioners across Africa and be part of the movement to 
+              institutionalize routine health data analysis and use.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Button size="lg" className="bg-gold text-foreground hover:bg-gold-light" asChild>
+                <Link to="/community">Join the Community</Link>
+              </Button>
+              <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" asChild>
+                <Link to="/publications">View Publications</Link>
+              </Button>
+            </div>
+          </motion.div>
         </div>
       </section>
     </div>
