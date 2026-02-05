@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Clock, Quote, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { knowledgeThemes, institutionalizationDefinition, keyLessons, dataTypes } from "@/data/knowledge";
-import knowledgeImage from "@/assets/knowledge-data.jpg";
+import decisionRoomsModel from "@/assets/decision-rooms-model.png";
 import drAlegana from "@/assets/dr-alegana.jpg";
 import introductionHero from "@/assets/introduction-hero.jpg";
 
@@ -60,9 +60,9 @@ const KnowledgeHub = () => {
               </div>
               <div className="shrink-0 hidden md:block">
                 <img 
-                  src={knowledgeImage} 
-                  alt="Data analytics visualization" 
-                  className="w-40 h-40 object-contain"
+                  src={decisionRoomsModel} 
+                  alt="Decision Rooms Model for Routine Data Use" 
+                  className="w-48 h-auto object-contain"
                 />
               </div>
             </div>
