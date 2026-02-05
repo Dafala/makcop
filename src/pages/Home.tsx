@@ -5,7 +5,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import FeatureCard from "@/components/ui/FeatureCard";
 import heroImage from "@/assets/hero-africa-network.jpg";
 import webinarMapImage from "@/assets/africa-webinar-map.png";
-import profWanyenze from "@/assets/prof-wanyenze.jpg";
+import profWanyenze from "@/assets/prof-wanyenze.png";
 
 const Home = () => {
   const stats = [
