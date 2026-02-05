@@ -5,7 +5,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { knowledgeThemes, institutionalizationDefinition, keyLessons, dataTypes } from "@/data/knowledge";
 import decisionRoomsModel from "@/assets/decision-rooms-model.png";
 import drAlegana from "@/assets/dr-alegana.jpg";
-import introductionHero from "@/assets/introduction-hero.jpg";
+import decisionRoomsHero from "@/assets/decision-rooms-hero.png";
 
 const KnowledgeHub = () => {
   return (
@@ -25,9 +25,9 @@ const KnowledgeHub = () => {
             </div>
             <div className="hidden lg:block">
               <img 
-                src={introductionHero} 
-                alt="Health data analysis workshop" 
-                className="w-full h-64 object-cover rounded-xl shadow-lg"
+                src={decisionRoomsHero} 
+                alt="Decision Rooms Model for Routine Data Use" 
+                className="w-full h-64 object-contain rounded-xl shadow-lg bg-white p-4"
               />
             </div>
           </div>
