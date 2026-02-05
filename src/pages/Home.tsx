@@ -80,12 +80,12 @@ const Home = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-12 bg-secondary">
+      <section className="py-12 bg-gradient-to-r from-maroon/5 via-secondary to-navy/5">
         <div className="container-section">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
-                <div className="text-3xl md:text-4xl font-semibold text-primary">{stat.value}</div>
+                <div className="text-3xl md:text-4xl font-semibold text-maroon">{stat.value}</div>
                 <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
               </div>
             ))}
@@ -101,7 +101,7 @@ const Home = () => {
               <img 
                 src={profWanyenze} 
                 alt="Prof. Rhoda Wanyenze" 
-                className="w-32 h-32 rounded-full object-cover border-4 border-primary/20"
+                className="w-32 h-32 rounded-full object-cover border-4 border-gold"
               />
             </div>
             <div className="flex-1">
@@ -119,7 +119,7 @@ const Home = () => {
       </section>
 
       {/* Challenge Section */}
-      <section className="py-16 md:py-20 bg-secondary">
+      <section className="py-16 md:py-20 bg-navy/5">
         <div className="container-section">
           <div className="max-w-3xl mx-auto text-center">
             <SectionHeader
@@ -224,24 +224,24 @@ const Home = () => {
               </p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-secondary rounded-lg p-4 text-center">
-                  <div className="text-2xl font-semibold text-primary">1,500+</div>
+                  <div className="text-2xl font-semibold text-maroon">1,500+</div>
                   <div className="text-sm text-muted-foreground">Health staff trained</div>
                 </div>
                 <div className="bg-secondary rounded-lg p-4 text-center">
-                  <div className="text-2xl font-semibold text-primary">80+</div>
+                  <div className="text-2xl font-semibold text-navy">80+</div>
                   <div className="text-sm text-muted-foreground">Analytical outputs</div>
                 </div>
                 <div className="bg-secondary rounded-lg p-4 text-center">
-                  <div className="text-2xl font-semibold text-primary">7</div>
+                  <div className="text-2xl font-semibold text-maroon">7</div>
                   <div className="text-sm text-muted-foreground">National Strategic Plans informed</div>
                 </div>
                 <div className="bg-secondary rounded-lg p-4 text-center">
-                  <div className="text-2xl font-semibold text-primary">5</div>
+                  <div className="text-2xl font-semibold text-navy">5</div>
                   <div className="text-sm text-muted-foreground">Maturity Index pilots</div>
                 </div>
               </div>
             </div>
-            <div className="bg-accent text-accent-foreground rounded-xl p-8">
+            <div className="bg-gradient-to-br from-navy to-maroon text-accent-foreground rounded-xl p-8">
               <h3 className="text-xl font-semibold mb-4">What We Learned</h3>
               <p className="text-accent-foreground/90 mb-4">
                 PERSuADE's key insight was that while technical skills are necessary, they are not sufficient. 
