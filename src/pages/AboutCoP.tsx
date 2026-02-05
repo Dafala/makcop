@@ -2,7 +2,7 @@ import { Target, Users, BookOpen, TrendingUp, Building2, Heart, Quote } from "lu
 import SectionHeader from "@/components/ui/SectionHeader";
 import FeatureCard from "@/components/ui/FeatureCard";
 import partnersGroupPhoto from "@/assets/partners-group-photo.png";
-import persuadeMeeting from "@/assets/persuade-meeting.jpg";
+import persuadeInfographic from "@/assets/persuade-story-infographic.png";
 import profWanyenze from "@/assets/prof-wanyenze.jpg";
 
 const AboutCoP = () => {
@@ -116,8 +116,8 @@ const AboutCoP = () => {
             </div>
             <div>
               <img 
-                src={persuadeMeeting} 
-                alt="PERSuADE Partners Meeting" 
+                src={persuadeInfographic} 
+                alt="The PERSUADE Story - Building the Foundations for Data Use at Scale" 
                 className="w-full rounded-xl shadow-lg mb-6"
               />
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
