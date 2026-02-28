@@ -84,7 +84,7 @@ const Patterns = () => {
                         <div className="flex items-start gap-3 mb-6">
                           <div className="relative">
                             <div className="absolute -inset-1 bg-gradient-to-br from-primary to-gold rounded-full blur opacity-30" />
-                            <img src={presenterImages[country.id]} alt={country.presenter.name} className="relative w-12 h-12 rounded-full object-cover border-2 border-card" />
+                            <img src={presenterImages[country.id]} alt={country.presenter.name} className="relative w-16 h-16 rounded-full object-cover border-2 border-card" />
                           </div>
                           <div>
                             <div className="font-semibold text-sm text-foreground">{country.presenter.name}</div>
