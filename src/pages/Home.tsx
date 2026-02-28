@@ -162,7 +162,7 @@ const Home = () => {
       </section>
 
       {/* Quote Section */}
-      <section className="py-24 bg-accent text-accent-foreground relative overflow-hidden">
+      <section className="py-16 bg-accent text-accent-foreground relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-0 left-0 text-[25vw] font-serif leading-none">"</div>
         </div>
@@ -200,7 +200,7 @@ const Home = () => {
       </section>
 
       {/* Challenge Section */}
-      <section className="py-24 relative">
+      <section className="py-16 relative">
         <div className="absolute left-0 top-1/2 -translate-y-1/2 text-[10vw] font-bold text-muted/5 -rotate-90 origin-left">
           CHALLENGE
         </div>
@@ -250,7 +250,7 @@ const Home = () => {
       </section>
 
       {/* Focus Areas */}
-      <section className="py-24 bg-secondary">
+      <section className="py-16 bg-secondary">
         <div className="container-section">
           <motion.div
             initial={{ opacity: 0 }}
@@ -294,7 +294,7 @@ const Home = () => {
       </section>
 
       {/* Webinar Highlight */}
-      <section className="py-24">
+      <section className="py-16">
         <div className="container-section">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -360,7 +360,7 @@ const Home = () => {
       </section>
 
       {/* PERSuADE Legacy */}
-      <section className="py-24 bg-secondary">
+      <section className="py-16 bg-secondary">
         <div className="container-section">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -422,7 +422,7 @@ const Home = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-maroon via-primary to-maroon" />
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 right-0 text-[18vw] font-bold leading-none">JOIN</div>
