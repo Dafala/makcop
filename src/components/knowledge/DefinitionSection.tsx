@@ -60,11 +60,11 @@ const DefinitionSection = () => {
                 <span className="text-gold text-sm font-medium tracking-wider uppercase">Definition</span>
               </div>
               
-              <blockquote className="text-2xl md:text-3xl lg:text-4xl text-white font-light leading-relaxed">
+              <blockquote className="text-lg md:text-xl lg:text-2xl text-white font-light leading-relaxed">
                 <span className="font-serif italic">"{institutionalizationDefinition.definition}"</span>
               </blockquote>
               
-              <p className="text-white/60 text-lg leading-relaxed">
+              <p className="text-white/60 text-base leading-relaxed">
                 {institutionalizationDefinition.additionalContext}
               </p>
             </div>

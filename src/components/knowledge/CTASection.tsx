@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 const CTASection = () => {
   return (
-    <section className="relative py-20 overflow-hidden">
+    <section className="relative py-16 overflow-hidden">
       {/* Complex Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-maroon via-navy to-maroon" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-gold/30 via-transparent to-transparent" />
@@ -29,16 +29,16 @@ const CTASection = () => {
           transition={{ duration: 0.8 }}
         >
           {/* Icon */}
-          <div className="inline-flex items-center justify-center w-24 h-24 bg-white/10 backdrop-blur-sm rounded-3xl mb-10 border border-white/20">
-            <Sparkles className="h-12 w-12 text-gold" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl mb-6 border border-white/20">
+            <Sparkles className="h-8 w-8 text-gold" />
           </div>
           
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-8">
+          <h2 className="text-2xl md:text-3xl font-light text-white mb-4">
             Have Knowledge to <br />
             <span className="font-serif italic text-gold">Share?</span>
           </h2>
           
-          <p className="text-xl text-white/70 mb-12 leading-relaxed max-w-xl mx-auto">
+          <p className="text-base text-white/70 mb-8 leading-relaxed max-w-xl mx-auto">
             The Knowledge Hub grows through community contributions. Share your experiences, case studies, or guidance to benefit others.
           </p>
           

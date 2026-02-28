@@ -29,12 +29,12 @@ const DataTypesSection = () => {
               </span>
             </div>
             
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-foreground mb-8">
+            <h2 className="text-2xl md:text-3xl font-light text-foreground mb-6">
               What Data <br/>
               <span className="font-serif italic text-navy">Matter?</span>
             </h2>
             
-            <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-md">
+            <p className="text-base text-muted-foreground leading-relaxed mb-8 max-w-md">
               Effective decision-making draws on multiple data sources. The greatest value lies at 
               <strong className="text-foreground font-medium"> district level</strong>, where decisions directly affect service delivery.
             </p>
