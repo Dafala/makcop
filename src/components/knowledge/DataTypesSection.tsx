@@ -4,7 +4,7 @@ import { dataTypes } from "@/data/knowledge";
 
 const DataTypesSection = () => {
   return (
-    <section className="relative py-32 bg-muted/30 overflow-hidden">
+    <section className="relative py-16 bg-muted/30 overflow-hidden">
       {/* Background Typography */}
       <div className="absolute top-1/2 -right-20 -translate-y-1/2 pointer-events-none select-none">
         <span className="text-[15rem] font-serif italic text-foreground/[0.02] whitespace-nowrap">

@@ -13,7 +13,7 @@ const ThemesSection = () => {
   ];
 
   return (
-    <section className="relative py-32 bg-background overflow-hidden">
+    <section className="relative py-16 bg-background overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0">
         <div className="absolute top-0 left-1/4 w-px h-full bg-gradient-to-b from-transparent via-border to-transparent" />

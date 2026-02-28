@@ -4,7 +4,7 @@ import decisionRoomsHero from "@/assets/decision-rooms-hero.png";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen bg-background overflow-hidden">
+    <section className="relative min-h-[60vh] bg-background overflow-hidden">
       {/* Large Background Typography */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
         <span className="text-[20vw] font-serif italic text-muted/20 whitespace-nowrap">
@@ -16,7 +16,7 @@ const HeroSection = () => {
       <div className="absolute left-1/4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-maroon/20 to-transparent" />
       <div className="absolute right-1/3 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-gold/20 to-transparent" />
       
-      <div className="container-section relative z-10 min-h-screen flex items-center py-32">
+      <div className="container-section relative z-10 min-h-[60vh] flex items-center py-16">
         <div className="grid lg:grid-cols-12 gap-8 w-full">
           {/* Left Column - Typography */}
           <motion.div 

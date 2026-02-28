@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 const CTASection = () => {
   return (
-    <section className="relative py-40 overflow-hidden">
+    <section className="relative py-20 overflow-hidden">
       {/* Complex Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-maroon via-navy to-maroon" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-gold/30 via-transparent to-transparent" />

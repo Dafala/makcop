@@ -3,7 +3,7 @@ import { keyLessons } from "@/data/knowledge";
 
 const LessonsSection = () => {
   return (
-    <section className="relative py-32 bg-background overflow-hidden">
+    <section className="relative py-16 bg-background overflow-hidden">
       {/* Decorative Elements */}
       <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-gradient-to-bl from-muted/50 to-transparent" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-maroon/5 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2" />

@@ -5,7 +5,7 @@ import decisionRoomsModel from "@/assets/decision-rooms-model.png";
 
 const DefinitionSection = () => {
   return (
-    <section className="relative py-32 bg-navy overflow-hidden">
+    <section className="relative py-16 bg-navy overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 left-0 w-full h-full" 
