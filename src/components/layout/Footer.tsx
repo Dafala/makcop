@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { BarChart3, Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import makererelogo from "@/assets/makerere-logo.jpg";
-import globalFundLogo from "@/assets/global-fund-logo.jpg";
+import makererelogo from "@/assets/maksph-logo-new.png";
+import globalFundLogo from "@/assets/global-fund-logo-new.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -38,8 +38,8 @@ const Footer = () => {
           <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
             {partners.map((partner) => (
               <div key={partner.name} className="text-center group">
-                <div className="w-20 h-20 bg-accent-foreground/10 rounded-2xl flex items-center justify-center mx-auto mb-3 overflow-hidden group-hover:bg-accent-foreground/20 transition-colors">
-                  <img src={partner.logo} alt={partner.name} className="w-full h-full object-cover" />
+                <div className="w-24 h-24 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3 overflow-hidden p-2 group-hover:bg-accent-foreground/10 transition-colors">
+                  <img src={partner.logo} alt={partner.name} className="w-full h-full object-contain" />
                 </div>
                 <span className="text-xs text-accent-foreground/70">{partner.name}</span>
               </div>
