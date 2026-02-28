@@ -57,13 +57,13 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0">
             {navItems.map((item) =>
             <Link
               key={item.path}
               to={item.path}
               className={cn(
-                "relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-200",
+                "relative px-2.5 py-2 text-sm font-medium rounded-full transition-all duration-200",
                 location.pathname === item.path ?
                 "text-primary-foreground" :
                 "text-muted-foreground hover:text-foreground"
