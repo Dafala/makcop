@@ -20,13 +20,43 @@ export interface Event {
 
 export const events: Event[] = [
   {
-    id: "webinar-q1-2026",
-    title: "Q1 2026 Webinar: Strengthening Sub-National Data Use",
-    date: "March 2026",
+    id: "webinar-2-2026",
+    title: "2nd Webinar: Visualization and Packaging of Analytical Outputs for Evidence-Based Decision-Making",
+    date: "2 April 2026",
     time: "2:00 PM - 4:00 PM EAT",
     location: "Virtual (Zoom)",
     type: "upcoming",
-    description: "Focus on building data analysis capacity at district and facility levels, with experiences from PERSuADE implementation districts.",
+    description: "Focus on visualization and packaging of analytical outputs for evidence-based decision-making.",
+    registrationUrl: "#"
+  },
+  {
+    id: "webinar-3-2026",
+    title: "3rd Webinar: Stakeholder Engagements for Enhanced Data Use",
+    date: "18 June 2026",
+    time: "2:00 PM - 4:00 PM EAT",
+    location: "Virtual (Zoom)",
+    type: "upcoming",
+    description: "Exploring stakeholder engagement strategies for enhanced routine health data use.",
+    registrationUrl: "#"
+  },
+  {
+    id: "webinar-4-2026",
+    title: "4th Webinar: Using Routine Data for Action at District Level",
+    date: "10 September 2026 (TBC)",
+    time: "2:00 PM - 4:00 PM EAT",
+    location: "Virtual (Zoom)",
+    type: "upcoming",
+    description: "Using routine data for action at district level to drive local health improvements.",
+    registrationUrl: "#"
+  },
+  {
+    id: "webinar-5-2026",
+    title: "5th Webinar: Building Sub-National Analytics Capacity",
+    date: "19 November 2026 (TBC)",
+    time: "2:00 PM - 4:00 PM EAT",
+    location: "Virtual (Zoom)",
+    type: "upcoming",
+    description: "Building sub-national analytics capacity for sustainable health data use.",
     registrationUrl: "#"
   },
   {
