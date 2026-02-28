@@ -46,7 +46,7 @@ const Navbar = () => {
           <Link to="/" className="flex items-center gap-3 group">
             <div className="relative">
               <div className="absolute -inset-1 bg-gradient-to-br from-maroon to-gold rounded-xl blur opacity-30 group-hover:opacity-50 transition-opacity" />
-              <div className="relative flex items-center justify-center w-16 h-16 rounded-xl overflow-hidden">
+              <div className="relative flex items-center justify-center w-20 h-20 rounded-xl overflow-hidden">
                 <img src={maksphLogo} alt="MakSPH Logo" className="w-full h-full object-contain rounded-sm shadow-none border-primary-foreground" />
               </div>
             </div>
