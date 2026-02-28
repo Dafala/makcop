@@ -22,7 +22,7 @@ const Events = () => {
   return (
     <div className="bg-background">
       {/* Hero Section */}
-      <section className="relative py-24 md:py-32 overflow-hidden">
+      <section className="relative py-12 md:py-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-secondary via-background to-background" />
         
         <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[15vw] font-bold text-muted/5 leading-none">
@@ -37,11 +37,11 @@ const Events = () => {
             className="max-w-3xl"
           >
             <span className="text-sm font-medium text-primary uppercase tracking-widest">Learn & Connect</span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-4 mb-6">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-3 mb-4">
               Events &
-              <span className="block font-serif italic text-muted-foreground mt-2">Webinars</span>
+              <span className="block font-serif italic text-muted-foreground mt-1">Webinars</span>
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
+            <p className="text-lg text-muted-foreground leading-relaxed">
               Join our quarterly regional webinars and other learning events—or access recordings 
               and materials from past sessions.
             </p>
@@ -50,7 +50,7 @@ const Events = () => {
       </section>
 
       {/* Inaugural Webinar Feature */}
-      <section className="py-24">
+      <section className="py-12">
         <div className="container-section">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -77,17 +77,17 @@ const Events = () => {
                     <span className="text-sm font-medium text-gold">Featured Event</span>
                   </div>
                   
-                  <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                  <h2 className="text-2xl md:text-3xl font-bold mb-3">
                     Inaugural Regional
-                    <span className="block font-serif italic text-gold mt-2">Webinar</span>
+                    <span className="block font-serif italic text-gold mt-1">Webinar</span>
                   </h2>
                   
-                  <p className="text-lg text-accent-foreground/80 mb-8 max-w-xl">
+                  <p className="text-base text-accent-foreground/80 mb-6 max-w-xl">
                     On 28 November 2025, Makerere University School of Public Health hosted the inaugural 
                     webinar, marking the launch of a sustained learning platform.
                   </p>
 
-                  <div className="flex flex-wrap gap-6 mb-8">
+                  <div className="flex flex-wrap gap-4 mb-6">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-5 h-5 text-gold" />
                       <span>28 Nov 2025</span>
@@ -103,8 +103,8 @@ const Events = () => {
                   </div>
 
                   {inauguralWebinar?.speakers && (
-                    <div className="mb-8">
-                      <h4 className="text-sm font-medium uppercase tracking-widest text-gold mb-4">Key Speakers</h4>
+                    <div className="mb-6">
+                      <h4 className="text-sm font-medium uppercase tracking-widest text-gold mb-3">Key Speakers</h4>
                       <div className="grid grid-cols-2 gap-3">
                         {inauguralWebinar.speakers.slice(0, 4).map((speaker) => (
                           <div key={speaker.name} className="bg-accent-foreground/10 rounded-xl p-3">
@@ -134,7 +134,7 @@ const Events = () => {
       </section>
 
       {/* Stats Bar */}
-      <section className="py-8 bg-secondary border-y">
+      <section className="py-6 bg-secondary border-y">
         <div className="container-section">
           <div className="flex flex-wrap justify-center gap-12 md:gap-20">
             {[
@@ -159,7 +159,7 @@ const Events = () => {
       </section>
 
       {/* Global Fund Quote */}
-      <section className="py-24 bg-accent text-accent-foreground relative overflow-hidden">
+      <section className="py-12 bg-accent text-accent-foreground relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-0 left-0 text-[30vw] font-serif leading-none">"</div>
         </div>
@@ -183,12 +183,12 @@ const Events = () => {
             </div>
             <div className="text-center md:text-left">
               <Quote className="h-10 w-10 text-gold mb-6 mx-auto md:mx-0" />
-              <blockquote className="text-xl md:text-2xl font-serif italic leading-relaxed mb-6">
+              <blockquote className="text-lg md:text-xl font-serif italic leading-relaxed mb-4">
                 "Decisions that are not backed by sufficient data ultimately remain opinions. 
                 As funding pressures grow, business as usual is no longer an option—doing things 
                 smarter, guided by evidence, will be key to achieving lasting impact."
               </blockquote>
-              <div className="mb-6">
+              <div className="mb-4">
                 <div className="font-semibold text-lg">Dr. Estifanos Biru Shargie</div>
                 <div className="text-accent-foreground/70">Senior Specialist, The Global Fund</div>
               </div>
@@ -202,16 +202,16 @@ const Events = () => {
       </section>
 
       {/* Quarterly Schedule */}
-      <section className="py-24">
+      <section className="py-12">
         <div className="container-section">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
             <span className="text-sm font-medium text-gold uppercase tracking-widest">Mark Your Calendar</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
               Quarterly
               <span className="font-serif italic text-muted-foreground"> Schedule</span>
             </h2>
@@ -252,7 +252,7 @@ const Events = () => {
 
       {/* Upcoming Events */}
       {upcomingEvents.length > 0 && (
-        <section className="py-24 bg-secondary">
+        <section className="py-12 bg-secondary">
           <div className="container-section">
             <motion.div
               initial={{ opacity: 0 }}
@@ -261,7 +261,7 @@ const Events = () => {
               className="mb-12"
             >
               <span className="text-sm font-medium text-primary uppercase tracking-widest">Register Now</span>
-              <h2 className="text-4xl font-bold text-foreground mt-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
                 Upcoming
                 <span className="font-serif italic text-muted-foreground"> Events</span>
               </h2>
@@ -284,7 +284,7 @@ const Events = () => {
       )}
 
       {/* Past Events */}
-      <section className="py-24">
+      <section className="py-12">
         <div className="container-section">
           <motion.div
             initial={{ opacity: 0 }}
@@ -292,11 +292,11 @@ const Events = () => {
             viewport={{ once: true }}
             className="mb-12"
           >
-            <span className="text-sm font-medium text-gold uppercase tracking-widest">Archives</span>
-            <h2 className="text-4xl font-bold text-foreground mt-4">
-              Past
-              <span className="font-serif italic text-muted-foreground"> Events</span>
-            </h2>
+              <span className="text-sm font-medium text-gold uppercase tracking-widest">Archives</span>
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
+                Past
+                <span className="font-serif italic text-muted-foreground"> Events</span>
+              </h2>
           </motion.div>
           <div className="grid md:grid-cols-2 gap-6">
             {pastEvents.map((event) => (
@@ -318,7 +318,7 @@ const Events = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
+      <section className="py-12 bg-primary text-primary-foreground relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[25vw] font-bold leading-none">NOTIFY</div>
         </div>
@@ -329,11 +329,11 @@ const Events = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold mb-6">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">
               Never Miss an
               <span className="font-serif italic text-gold"> Event</span>
             </h2>
-            <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
+            <p className="text-base text-primary-foreground/80 mb-6 max-w-2xl mx-auto">
               Join our Community of Practice to receive notifications about upcoming webinars 
               and other learning opportunities.
             </p>
