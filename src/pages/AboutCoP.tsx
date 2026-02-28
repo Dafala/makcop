@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import partnersGroupPhoto from "@/assets/partners-group-photo.png";
 import persuadeInfographic from "@/assets/persuade-story-infographic.png";
 import profWanyenze from "@/assets/prof-wanyenze.jpg";
+import ireneWanyana from "@/assets/irene-wanyana.jpg";
 
 const AboutCoP = () => {
   const focusAreas = [
@@ -100,8 +101,8 @@ const AboutCoP = () => {
               <div className="relative">
                 <div className="absolute -inset-2 bg-gradient-to-br from-gold to-gold-light rounded-full blur-lg opacity-40" />
                 <img 
-                  src={profWanyenze} 
-                  alt="Prof. Rhoda Wanyenze" 
+                  src={ireneWanyana} 
+                  alt="Irene Wanyana" 
                   className="relative w-32 h-32 rounded-full object-cover border-4 border-gold"
                 />
               </div>
