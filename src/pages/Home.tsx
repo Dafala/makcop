@@ -59,7 +59,7 @@ const Home = () => {
         </div>
 
         {/* Large typographic watermark */}
-        <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[20vw] font-serif font-bold text-muted/5 select-none leading-none">
+        <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[14vw] font-serif font-bold text-muted/5 select-none leading-none">
           DATA
         </div>
 
@@ -87,22 +87,22 @@ const Home = () => {
               </motion.div>
 
               {/* Main title with mixed typography */}
-              <h1 className="mb-8">
-                <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+              <h1 className="mb-6">
+                <span className="block text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight">
                   Institutionalising
                 </span>
-                <span className="block text-3xl md:text-4xl lg:text-5xl font-serif italic text-muted-foreground mt-2">
+                <span className="block text-xl md:text-2xl lg:text-3xl font-serif italic text-muted-foreground mt-1">
                   Routine Health Data
                 </span>
-                <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-2">
+                <span className="block text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mt-1">
                   Analysis <span className="text-primary">&</span> Use
                 </span>
-                <span className="block text-xl md:text-2xl font-medium text-muted-foreground mt-4">
+                <span className="block text-base md:text-lg font-medium text-muted-foreground mt-3">
                   in Africa
                 </span>
               </h1>
 
-              <p className="text-lg text-muted-foreground max-w-xl mb-8 leading-relaxed">
+              <p className="text-base text-muted-foreground max-w-xl mb-6 leading-relaxed">
                 Across Africa, countries have made significant investments in routine health information systems. 
                 Yet a persistent challenge remains: <span className="text-foreground font-medium">data are still not 
                 consistently translated into action.</span>
@@ -143,7 +143,7 @@ const Home = () => {
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-card to-secondary rounded-2xl transform group-hover:scale-105 transition-transform duration-300" />
                     <div className="relative p-6 text-center">
-                      <div className={`text-4xl md:text-5xl font-bold ${
+                      <div className={`text-2xl md:text-3xl font-bold ${
                         stat.accent === 'maroon' ? 'text-primary' : 
                         stat.accent === 'navy' ? 'text-accent' : 'text-gold'
                       }`}>
@@ -164,7 +164,7 @@ const Home = () => {
       {/* Quote Section */}
       <section className="py-24 bg-accent text-accent-foreground relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-0 left-0 text-[40vw] font-serif leading-none">"</div>
+          <div className="absolute top-0 left-0 text-[25vw] font-serif leading-none">"</div>
         </div>
         
         <div className="container-section relative z-10">
@@ -186,7 +186,7 @@ const Home = () => {
             </div>
             <div className="flex-1 text-center md:text-left">
               <Quote className="h-10 w-10 text-gold mb-6 mx-auto md:mx-0" />
-              <blockquote className="text-2xl md:text-3xl font-serif italic leading-relaxed mb-6">
+              <blockquote className="text-lg md:text-xl font-serif italic leading-relaxed mb-6">
                 "Institutionalization is not a technical fix, but a systemic transformation involving 
                 leadership, governance, culture, and accountability."
               </blockquote>
@@ -201,7 +201,7 @@ const Home = () => {
 
       {/* Challenge Section */}
       <section className="py-24 relative">
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 text-[15vw] font-bold text-muted/5 -rotate-90 origin-left">
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 text-[10vw] font-bold text-muted/5 -rotate-90 origin-left">
           CHALLENGE
         </div>
         
@@ -214,10 +214,10 @@ const Home = () => {
               className="text-center mb-16"
             >
               <span className="text-sm font-medium text-primary uppercase tracking-widest">The Problem</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4 mb-6">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-4 mb-4">
                 Data <span className="font-serif italic text-muted-foreground">without</span> Action
               </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 Too often, routine health data are used primarily for upward reporting rather than for 
                 planning, supervision, resource allocation, and service improvement.
               </p>
@@ -237,7 +237,7 @@ const Home = () => {
                   transition={{ delay: index * 0.1 }}
                   className="relative"
                 >
-                  <div className="text-7xl font-bold text-muted/10 absolute -top-6 -left-2">{item.number}</div>
+                  <div className="text-5xl font-bold text-muted/10 absolute -top-4 -left-2">{item.number}</div>
                   <div className="relative pt-8 pl-4">
                     <h3 className="text-xl font-semibold text-foreground mb-2">{item.title}</h3>
                     <p className="text-muted-foreground">{item.desc}</p>
@@ -259,7 +259,7 @@ const Home = () => {
             className="text-center mb-16"
           >
             <span className="text-sm font-medium text-gold uppercase tracking-widest">What We Do</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-4">
               Our Focus <span className="font-serif italic text-muted-foreground">Areas</span>
             </h2>
           </motion.div>
@@ -281,9 +281,9 @@ const Home = () => {
                   <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-6`}>
                     <feature.icon className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-foreground">
+                  <h3 className="text-lg font-bold text-foreground">
                     {feature.title}
-                    <span className="block text-lg font-serif italic text-muted-foreground">{feature.subtitle}</span>
+                    <span className="block text-sm font-serif italic text-muted-foreground">{feature.subtitle}</span>
                   </h3>
                   <p className="text-muted-foreground mt-4">{feature.description}</p>
                 </div>
@@ -315,12 +315,12 @@ const Home = () => {
                     <span className="text-sm font-medium">28 November 2025</span>
                   </div>
                   
-                  <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                  <h2 className="text-2xl md:text-3xl font-bold mb-4">
                     Inaugural Regional
-                    <span className="block font-serif italic text-gold mt-2">Webinar</span>
+                    <span className="block font-serif italic text-gold mt-1">Webinar</span>
                   </h2>
                   
-                  <p className="text-lg text-accent-foreground/80 mb-8">
+                  <p className="text-base text-accent-foreground/80 mb-6">
                     Makerere University School of Public Health hosted the inaugural webinar on the 
                     institutionalization of routine health data analytics and use in Africa.
                   </p>
@@ -369,12 +369,12 @@ const Home = () => {
               viewport={{ once: true }}
             >
               <span className="text-sm font-medium text-primary uppercase tracking-widest">Our Foundation</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4 mb-6">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-4 mb-4">
                 Building on
                 <span className="block font-serif italic text-muted-foreground">PERSuADE</span>
               </h2>
               
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+              <p className="text-base text-muted-foreground mb-6 leading-relaxed">
                 The PERSuADE project (2018-2023), funded by the Global Fund, brought together 12 universities 
                 and 12 Ministries of Health across Eastern and Southern Africa to strengthen analytical 
                 capacity and promote systematic use of data in national health programmes.
@@ -425,7 +425,7 @@ const Home = () => {
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-maroon via-primary to-maroon" />
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 text-[30vw] font-bold leading-none">JOIN</div>
+          <div className="absolute top-0 right-0 text-[18vw] font-bold leading-none">JOIN</div>
         </div>
         
         <div className="container-section relative z-10 text-center text-primary-foreground">
@@ -434,11 +434,11 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">
               Ready to Join the
-              <span className="block font-serif italic text-gold mt-2">Community?</span>
+              <span className="block font-serif italic text-gold mt-1">Community?</span>
             </h2>
-            <p className="text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto">
+            <p className="text-base text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
               Connect with health data practitioners across Africa and be part of the movement to 
               institutionalize routine health data analysis and use.
             </p>
