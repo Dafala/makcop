@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, BarChart3 } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import maksphLogo from "@/assets/maksph-logo.png";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -45,8 +46,8 @@ const Navbar = () => {
           <Link to="/" className="flex items-center gap-3 group">
             <div className="relative">
               <div className="absolute -inset-1 bg-gradient-to-br from-maroon to-gold rounded-xl blur opacity-30 group-hover:opacity-50 transition-opacity" />
-              <div className="relative flex items-center justify-center w-11 h-11 rounded-xl bg-primary">
-                <BarChart3 className="h-6 w-6 text-primary-foreground" />
+              <div className="relative flex items-center justify-center w-11 h-11 rounded-xl overflow-hidden">
+                <img src={maksphLogo} alt="MakSPH Logo" className="w-full h-full object-contain" />
               </div>
             </div>
             <div className="hidden sm:block">
