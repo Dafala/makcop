@@ -18,7 +18,7 @@ const Publications = () => {
       <section className="relative py-12 md:py-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-secondary via-background to-background" />
         <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1/3 opacity-30">
-          <img src={bulletinCover} alt="" className="w-full h-auto object-cover rounded-3xl" />
+          <img src={bulletinCover} alt="" className="w-full h-auto object-cover rounded-3xl rotate-180" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent" />
         <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[12vw] font-bold text-muted/5 leading-none">PUBS</div>
