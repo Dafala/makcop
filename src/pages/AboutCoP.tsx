@@ -9,45 +9,45 @@ import ireneWanyana from "@/assets/irene-wanyana.jpg";
 
 const AboutCoP = () => {
   const focusAreas = [
-    {
-      icon: Building2,
-      title: "Governance",
-      description: "Establishing structures and policies that mandate and support routine data analysis at all levels.",
-      color: "maroon",
-    },
-    {
-      icon: Users,
-      title: "Leadership",
-      description: "Developing leaders who champion data use and hold teams accountable for evidence-based decisions.",
-      color: "navy",
-    },
-    {
-      icon: Target,
-      title: "Accountability",
-      description: "Creating mechanisms that link data analysis to performance monitoring and resource allocation.",
-      color: "gold",
-    },
-    {
-      icon: Heart,
-      title: "Culture",
-      description: "Fostering an organizational culture where data use is valued and practiced as a routine norm.",
-      color: "maroon",
-    },
-  ];
+  {
+    icon: Building2,
+    title: "Governance",
+    description: "Establishing structures and policies that mandate and support routine data analysis at all levels.",
+    color: "maroon"
+  },
+  {
+    icon: Users,
+    title: "Leadership",
+    description: "Developing leaders who champion data use and hold teams accountable for evidence-based decisions.",
+    color: "navy"
+  },
+  {
+    icon: Target,
+    title: "Accountability",
+    description: "Creating mechanisms that link data analysis to performance monitoring and resource allocation.",
+    color: "gold"
+  },
+  {
+    icon: Heart,
+    title: "Culture",
+    description: "Fostering an organizational culture where data use is valued and practiced as a routine norm.",
+    color: "maroon"
+  }];
+
 
   const persuadeStats = [
-    { value: "12", label: "Universities" },
-    { value: "12", label: "Ministries" },
-    { value: "1,500+", label: "Trained" },
-    { value: "80+", label: "Outputs" },
-  ];
+  { value: "12", label: "Universities" },
+  { value: "12", label: "Ministries" },
+  { value: "1,500+", label: "Trained" },
+  { value: "80+", label: "Outputs" }];
+
 
   const timeline = [
-    { year: "2018", title: "PERSuADE Launches", desc: "Global Fund-supported initiative begins across 12 countries" },
-    { year: "2023", title: "Project Concludes", desc: "Over 1,500 health staff trained, 80+ analytical outputs produced" },
-    { year: "2025", title: "CoP Established", desc: "Community of Practice launches with inaugural regional webinar" },
-    { year: "Future", title: "Sustained Impact", desc: "Ongoing peer learning and knowledge sharing across Africa" },
-  ];
+  { year: "2018", title: "PERSuADE Launches", desc: "Global Fund-supported initiative begins across 12 countries" },
+  { year: "2023", title: "Project Concludes", desc: "Over 1,500 health staff trained, 80+ analytical outputs produced" },
+  { year: "2025", title: "CoP Established", desc: "Community of Practice launches with inaugural regional webinar" },
+  { year: "Future", title: "Sustained Impact", desc: "Ongoing peer learning and knowledge sharing across Africa" }];
+
 
   return (
     <div className="bg-background">
@@ -69,8 +69,8 @@ const AboutCoP = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="max-w-3xl"
-          >
+            className="max-w-3xl">
+
             <span className="text-sm font-medium text-primary uppercase tracking-widest">About Us</span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-4 mb-6">
               Community of
@@ -95,16 +95,16 @@ const AboutCoP = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8"
-          >
+            className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8">
+
             <div className="shrink-0">
               <div className="relative">
                 <div className="absolute -inset-2 bg-gradient-to-br from-gold to-gold-light rounded-full blur-lg opacity-40" />
-                <img 
-                  src={ireneWanyana} 
-                  alt="Irene Wanyana" 
-                  className="relative w-32 h-32 rounded-full object-cover border-4 border-gold"
-                />
+                <img
+                  src={ireneWanyana}
+                  alt="Irene Wanyana"
+                  className="relative w-32 h-32 rounded-full object-cover border-4 border-gold" />
+
               </div>
             </div>
             <div className="text-center md:text-left">
@@ -114,8 +114,8 @@ const AboutCoP = () => {
                 and design prevention campaigns that respond to local risks. This is how data improve lives."
               </blockquote>
               <div>
-                <span className="font-semibold">Prof. Rhoda Wanyenze</span>
-                <span className="text-accent-foreground/70 block text-sm">Dean, Makerere University School of Public Health</span>
+                <span className="font-semibold">Irene Wanyana</span>
+                <span className="text-accent-foreground/70 block text-sm">Coordinator, COP || Makerere University School of Public Health</span>
               </div>
             </div>
           </motion.div>
@@ -133,8 +133,8 @@ const AboutCoP = () => {
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+              viewport={{ once: true }}>
+
               <span className="text-sm font-medium text-primary uppercase tracking-widest">Our Origins</span>
               <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4 mb-8">
                 The PERSuADE
@@ -160,34 +160,34 @@ const AboutCoP = () => {
               </div>
 
               <div className="grid grid-cols-4 gap-4 mt-10">
-                {persuadeStats.map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="text-center"
-                  >
+                {persuadeStats.map((stat, index) =>
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="text-center">
+
                     <div className="text-3xl font-bold text-primary">{stat.value}</div>
                     <div className="text-xs text-muted-foreground uppercase tracking-wide mt-1">{stat.label}</div>
                   </motion.div>
-                ))}
+                )}
               </div>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+              viewport={{ once: true }}>
+
               <div className="relative">
                 <div className="absolute -inset-4 bg-gradient-to-br from-maroon/10 to-navy/10 rounded-3xl blur-2xl" />
-                <img 
-                  src={persuadeInfographic} 
-                  alt="The PERSUADE Story infographic" 
-                  className="relative w-full rounded-2xl shadow-2xl"
-                />
+                <img
+                  src={persuadeInfographic}
+                  alt="The PERSUADE Story infographic"
+                  className="relative w-full rounded-2xl shadow-2xl" />
+
               </div>
             </motion.div>
           </div>
@@ -201,8 +201,8 @@ const AboutCoP = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+            className="text-center mb-16">
+
             <span className="text-sm font-medium text-gold uppercase tracking-widest">Our Journey</span>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4">
               From Project to
@@ -215,15 +215,15 @@ const AboutCoP = () => {
               {/* Timeline line */}
               <div className="absolute left-8 top-0 bottom-0 w-px bg-border" />
               
-              {timeline.map((item, index) => (
-                <motion.div
-                  key={item.year}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="relative pl-20 pb-12 last:pb-0"
-                >
+              {timeline.map((item, index) =>
+              <motion.div
+                key={item.year}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="relative pl-20 pb-12 last:pb-0">
+
                   <div className="absolute left-0 w-16 h-16 rounded-full bg-card border-4 border-primary flex items-center justify-center">
                     <span className="text-xs font-bold text-primary">{item.year}</span>
                   </div>
@@ -232,7 +232,7 @@ const AboutCoP = () => {
                     <p className="text-muted-foreground">{item.desc}</p>
                   </div>
                 </motion.div>
-              ))}
+              )}
             </div>
           </div>
         </div>
@@ -246,8 +246,8 @@ const AboutCoP = () => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
-            >
+              className="text-center mb-12">
+
               <span className="text-sm font-medium text-primary uppercase tracking-widest">Implementation</span>
               <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4">
                 PERSuADE in
@@ -263,8 +263,8 @@ const AboutCoP = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-card border rounded-3xl p-8 md:p-10"
-            >
+              className="bg-card border rounded-3xl p-8 md:p-10">
+
               <div className="flex items-start gap-6">
                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold to-gold-light flex items-center justify-center shrink-0">
                   <TrendingUp className="h-8 w-8 text-foreground" />
@@ -273,16 +273,16 @@ const AboutCoP = () => {
                   <h3 className="text-2xl font-bold text-foreground mb-6">Key Achievements</h3>
                   <div className="grid md:grid-cols-2 gap-4">
                     {[
-                      "Trained over 1,500 health staff, including 934 at sub-national level",
-                      "Generated 80+ analytical outputs across HIV, TB, and malaria",
-                      "Informed National Strategic Plans in seven countries",
-                      "Piloted the Maturity Index Model in five countries",
-                    ].map((item, index) => (
-                      <div key={index} className="flex items-start gap-3">
+                    "Trained over 1,500 health staff, including 934 at sub-national level",
+                    "Generated 80+ analytical outputs across HIV, TB, and malaria",
+                    "Informed National Strategic Plans in seven countries",
+                    "Piloted the Maturity Index Model in five countries"].
+                    map((item, index) =>
+                    <div key={index} className="flex items-start gap-3">
                         <CheckCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                         <span className="text-muted-foreground">{item}</span>
                       </div>
-                    ))}
+                    )}
                   </div>
                 </div>
               </div>
@@ -298,8 +298,8 @@ const AboutCoP = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+            className="text-center mb-16">
+
             <span className="text-sm font-medium text-gold uppercase tracking-widest">What We Focus On</span>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4">
               Core Focus
@@ -308,15 +308,15 @@ const AboutCoP = () => {
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {focusAreas.map((area, index) => (
-              <motion.div
-                key={area.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="group"
-              >
+            {focusAreas.map((area, index) =>
+            <motion.div
+              key={area.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="group">
+
                 <div className="bg-card border rounded-2xl p-8 h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                   <div className={`w-14 h-14 rounded-xl bg-${area.color}/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                     <area.icon className={`h-7 w-7 text-${area.color}`} />
@@ -325,7 +325,7 @@ const AboutCoP = () => {
                   <p className="text-muted-foreground">{area.description}</p>
                 </div>
               </motion.div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -338,8 +338,8 @@ const AboutCoP = () => {
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative"
-            >
+              className="relative">
+
               <div className="absolute -inset-4 bg-gradient-to-br from-maroon/10 to-transparent rounded-3xl blur-2xl" />
               <div className="relative bg-card border rounded-3xl p-10 h-full">
                 <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
@@ -358,8 +358,8 @@ const AboutCoP = () => {
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative"
-            >
+              className="relative">
+
               <div className="absolute -inset-4 bg-gradient-to-br from-gold/10 to-transparent rounded-3xl blur-2xl" />
               <div className="relative bg-card border rounded-3xl p-10 h-full">
                 <div className="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center mb-6">
@@ -383,8 +383,8 @@ const AboutCoP = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+            viewport={{ once: true }}>
+
             <h2 className="text-4xl font-bold mb-6">
               Be Part of the
               <span className="font-serif italic text-gold"> Movement</span>
@@ -402,8 +402,8 @@ const AboutCoP = () => {
           </motion.div>
         </div>
       </section>
-    </div>
-  );
+    </div>);
+
 };
 
 export default AboutCoP;
