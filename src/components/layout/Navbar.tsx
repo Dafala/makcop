@@ -41,12 +41,12 @@ const Navbar = () => {
       )}>
 
       <div className="container-section">
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex h-24 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <div className="relative">
               <div className="absolute -inset-1 bg-gradient-to-br from-maroon to-gold rounded-xl blur opacity-30 group-hover:opacity-50 transition-opacity" />
-              <div className="relative flex items-center justify-center w-24 h-24 rounded-xl overflow-hidden bg-white p-1">
+              <div className="relative flex items-center justify-center w-28 h-28 rounded-xl overflow-hidden bg-white p-1">
                 <img src={maksphLogo} alt="MakSPH Logo" className="w-full h-full object-contain" />
               </div>
             </div>
