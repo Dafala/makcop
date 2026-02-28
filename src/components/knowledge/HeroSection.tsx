@@ -36,10 +36,7 @@ const HeroSection = () => {
             {/* Main Title - Stacked */}
             <div className="space-y-2 mb-12">
               <h1 className="text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-foreground">
-                Know
-              </h1>
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-serif italic text-maroon -mt-4">
-                ledge
+                Knowledge
               </h1>
               <h1 className="text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-navy">
                 Hub
