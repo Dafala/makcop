@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BarChart3, Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import makererelogo from "@/assets/maksph-logo-new.png";
 import globalFundLogo from "@/assets/global-fund-logo-new.png";
@@ -56,8 +56,8 @@ const Footer = () => {
             <Link to="/" className="flex items-center gap-3 mb-6 group">
               <div className="relative">
                 <div className="absolute -inset-1 bg-gradient-to-br from-gold to-maroon rounded-xl blur opacity-30 group-hover:opacity-50 transition-opacity" />
-                <div className="relative flex items-center justify-center w-12 h-12 rounded-xl bg-primary">
-                  <BarChart3 className="h-6 w-6 text-primary-foreground" />
+                <div className="relative flex items-center justify-center w-14 h-14 rounded-xl bg-white overflow-hidden p-1">
+                  <img src={makererelogo} alt="MakSPH Logo" className="w-full h-full object-contain" />
                 </div>
               </div>
               <div>
