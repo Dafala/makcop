@@ -48,7 +48,7 @@ const Home = () => {
   return (
     <div className="bg-background">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden">
+      <section className="relative min-h-[45vh] flex items-center overflow-hidden">
         {/* Background layers */}
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary" />
@@ -67,7 +67,7 @@ const Home = () => {
         <div className="absolute top-20 left-10 w-64 h-64 bg-gradient-to-br from-maroon/10 to-transparent rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-tl from-navy/10 to-transparent rounded-full blur-3xl" />
 
-        <div className="container-section relative z-10 py-6">
+        <div className="container-section relative z-10 py-2">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <motion.div 
               className="lg:col-span-7"
