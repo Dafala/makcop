@@ -24,12 +24,12 @@ const Footer = () => {
     <footer className="bg-accent text-accent-foreground">
       {/* Partners Section */}
       <div className="border-b border-accent-foreground/10">
-        <div className="container-section py-12">
+        <div className="container-section py-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-8"
+            className="text-center mb-4"
           >
             <p className="text-sm font-medium text-accent-foreground/80 uppercase tracking-widest">
               Coordinated by Makerere University School of Public Health
@@ -38,7 +38,7 @@ const Footer = () => {
           <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
             {partners.map((partner) => (
               <div key={partner.name} className="text-center group">
-                <div className="w-24 h-24 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3 overflow-hidden p-2 group-hover:bg-accent-foreground/10 transition-colors">
+                <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-2 overflow-hidden p-2 group-hover:bg-accent-foreground/10 transition-colors">
                   <img src={partner.logo} alt={partner.name} className="w-full h-full object-contain" />
                 </div>
                 <span className="text-xs text-accent-foreground/70">{partner.name}</span>
@@ -49,14 +49,14 @@ const Footer = () => {
       </div>
 
       {/* Main Footer */}
-      <div className="container-section py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="container-section py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-3 mb-6 group">
+            <Link to="/" className="flex items-center gap-3 mb-4 group">
               <div className="relative">
                 <div className="absolute -inset-1 bg-gradient-to-br from-gold to-maroon rounded-xl blur opacity-30 group-hover:opacity-50 transition-opacity" />
-                <div className="relative flex items-center justify-center w-14 h-14 rounded-xl bg-white overflow-hidden p-1">
+                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-white overflow-hidden p-1">
                   <img src={makererelogo} alt="MakSPH Logo" className="w-full h-full object-contain" />
                 </div>
               </div>
@@ -73,8 +73,8 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-bold text-lg mb-6">Quick Links</h3>
-            <ul className="space-y-4">
+            <h3 className="font-bold text-base mb-4">Quick Links</h3>
+            <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.path}>
                   <Link
@@ -91,8 +91,8 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="font-bold text-lg mb-6">Contact Us</h3>
-            <ul className="space-y-4">
+            <h3 className="font-bold text-base mb-4">Contact Us</h3>
+            <ul className="space-y-2">
               <li className="flex items-start gap-3 text-accent-foreground/80">
                 <MapPin className="h-5 w-5 mt-0.5 shrink-0 text-gold" />
                 <span>Makerere University School of Public Health, Kampala, Uganda</span>
