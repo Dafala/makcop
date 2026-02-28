@@ -24,7 +24,7 @@ const ThemesSection = () => {
       <div className="container-section relative z-10">
         {/* Section Header */}
         <motion.div 
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-20"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -36,7 +36,7 @@ const ThemesSection = () => {
                 Learning Paths
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-foreground">
+            <h2 className="text-2xl md:text-3xl font-light text-foreground">
               Explore by <span className="font-serif italic text-gold">Theme</span>
             </h2>
           </div>

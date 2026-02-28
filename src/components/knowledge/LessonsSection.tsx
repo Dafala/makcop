@@ -11,13 +11,13 @@ const LessonsSection = () => {
       <div className="container-section relative z-10">
         {/* Section Header */}
         <motion.div 
-          className="grid lg:grid-cols-12 gap-8 mb-20"
+          className="grid lg:grid-cols-12 gap-8 mb-12"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
           <div className="lg:col-span-4">
-            <div className="text-8xl md:text-9xl font-serif text-maroon/10">08</div>
+            <div className="text-6xl md:text-7xl font-serif text-maroon/10">08</div>
           </div>
           <div className="lg:col-span-8 flex flex-col justify-center">
             <div className="flex items-center gap-4 mb-4">
@@ -26,7 +26,7 @@ const LessonsSection = () => {
                 Community Insights
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-foreground">
+            <h2 className="text-2xl md:text-3xl font-light text-foreground">
               Key <span className="font-serif italic text-maroon">Lessons</span>
             </h2>
           </div>

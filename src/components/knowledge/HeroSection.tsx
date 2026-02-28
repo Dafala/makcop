@@ -4,7 +4,7 @@ import decisionRoomsHero from "@/assets/decision-rooms-hero.png";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[60vh] bg-background overflow-hidden">
+    <section className="relative min-h-[45vh] bg-background overflow-hidden">
       {/* Large Background Typography */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
         <span className="text-[20vw] font-serif italic text-muted/20 whitespace-nowrap">
@@ -16,7 +16,7 @@ const HeroSection = () => {
       <div className="absolute left-1/4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-maroon/20 to-transparent" />
       <div className="absolute right-1/3 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-gold/20 to-transparent" />
       
-      <div className="container-section relative z-10 min-h-[60vh] flex items-center py-16">
+      <div className="container-section relative z-10 min-h-[45vh] flex items-center py-8">
         <div className="grid lg:grid-cols-12 gap-8 w-full">
           {/* Left Column - Typography */}
           <motion.div 
@@ -26,7 +26,7 @@ const HeroSection = () => {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
             {/* Eyebrow with Line */}
-            <div className="flex items-center gap-4 mb-12">
+            <div className="flex items-center gap-4 mb-6">
               <span className="text-xs font-medium tracking-[0.3em] text-maroon uppercase">
                 Learning Hub
               </span>
@@ -34,32 +34,32 @@ const HeroSection = () => {
             </div>
             
             {/* Main Title - Stacked */}
-            <div className="space-y-2 mb-12">
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-foreground">
+            <div className="space-y-1 mb-6">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-foreground">
                 Knowledge
               </h1>
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-navy">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-navy">
                 Hub
               </h1>
             </div>
             
             {/* Description */}
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-md mb-12">
+            <p className="text-base text-muted-foreground leading-relaxed max-w-md mb-6">
               Curated insights on institutionalizing routine health data analysis—organized by theme to guide your learning journey.
             </p>
             
             {/* Stats Row */}
-            <div className="flex gap-12 pt-8 border-t border-border">
+            <div className="flex gap-8 pt-6 border-t border-border">
               <div>
-                <div className="text-4xl font-serif text-maroon">{knowledgeThemes.length}</div>
+                <div className="text-2xl font-serif text-maroon">{knowledgeThemes.length}</div>
                 <div className="text-xs tracking-wider text-muted-foreground uppercase mt-1">Themes</div>
               </div>
               <div>
-                <div className="text-4xl font-serif text-navy">{keyLessons.length}</div>
+                <div className="text-2xl font-serif text-navy">{keyLessons.length}</div>
                 <div className="text-xs tracking-wider text-muted-foreground uppercase mt-1">Lessons</div>
               </div>
               <div>
-                <div className="text-4xl font-serif text-gold">15+</div>
+                <div className="text-2xl font-serif text-gold">15+</div>
                 <div className="text-xs tracking-wider text-muted-foreground uppercase mt-1">Articles</div>
               </div>
             </div>
