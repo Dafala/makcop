@@ -13,7 +13,6 @@ const navItems = [
 { label: "Patterns", path: "/patterns" },
 { label: "Community", path: "/community" },
 { label: "Events", path: "/events" },
-{ label: "Resources", path: "/resources" },
 { label: "Publications", path: "/publications" },
 { label: "Contact", path: "/contact" }];
 
