@@ -1,3 +1,21 @@
+export interface EventMaterial {
+  title: string;
+  type:
+    | "slides"
+    | "report"
+    | "brief"
+    | "tool"
+    | "poster"
+    | "programme"
+    | "other";
+  url: string;
+}
+
+export interface EventSpeaker {
+  name: string;
+  organization: string;
+}
+
 export interface Event {
   id: string;
   title: string;
@@ -10,100 +28,128 @@ export interface Event {
   countries?: number;
   registrationUrl?: string;
   recordingUrl?: string;
-  slidesUrl?: string;
-  speakers?: {
-    name: string;
-    title: string;
-    organization: string;
-  }[];
+  posterUrl?: string;
+  materials?: EventMaterial[];
+  speakers?: EventSpeaker[];
 }
 
 export const events: Event[] = [
   {
-    id: "webinar-2-2026",
-    title: "2nd Webinar: Visualization and Packaging of Analytical Outputs for Evidence-Based Decision-Making",
-    date: "2 April 2026",
-    time: "2:00 PM - 4:00 PM EAT",
+    id: "webinar-q3-2026",
+    title:
+      "From National Dashboards to District Action: Strengthening Subnational Data Use for Planning, Supervision and Service Delivery",
+    date: "1 October 2026",
+    time: "11:00 AM - 1:00 PM EAT",
     location: "Virtual (Zoom)",
     type: "upcoming",
-    description: "Focus on visualization and packaging of analytical outputs for evidence-based decision-making.",
-    registrationUrl: "#"
+    description:
+      "This regional webinar will explore how national health data systems and dashboards can be translated into practical subnational action for planning, supervision and service delivery.",
+    registrationUrl:
+      "https://us06web.zoom.us/meeting/register/QXy63fMWQz-Jt0dlqIW88g",
   },
+
+  {
+    id: "webinar-q4-2026",
+    title: "Regional Health Data Analytics Community of Practice Webinar",
+    date: "19 November 2026",
+    time: "11:00 AM - 1:00 PM EAT",
+    location: "Virtual",
+    type: "upcoming",
+    description:
+      "The Q4 regional Community of Practice webinar will continue peer learning and exchange on strengthening routine health data analytics and use.",
+  },
+
   {
     id: "webinar-3-2026",
-    title: "3rd Webinar: Stakeholder Engagements for Enhanced Data Use",
-    date: "18 June 2026",
-    time: "2:00 PM - 4:00 PM EAT",
-    location: "Virtual (Zoom)",
-    type: "upcoming",
-    description: "Exploring stakeholder engagement strategies for enhanced routine health data use.",
-    registrationUrl: "#"
+    title:
+      "Stakeholder Engagement for Enhanced Health Data Use: Moving Beyond Data and Dashboards to Decisions, Policy and Action",
+    date: "16 July 2026",
+    time: "11:00 AM - 1:00 PM EAT",
+    location: "Virtual",
+    type: "past",
+    description:
+      "A regional learning session focused on strengthening stakeholder engagement so that health data and analytical outputs are translated into decisions, policy and action.",
+    recordingUrl: "https://youtu.be/fiOlLSd_-dM",
+    posterUrl: "/images/events/stakeholder-engagement-2026.png",
+    materials: [
+      {
+        title: "Event Poster",
+        type: "poster",
+        url: "/images/events/stakeholder-engagement-2026.png",
+      },
+    ],
   },
+
   {
-    id: "webinar-4-2026",
-    title: "4th Webinar: Using Routine Data for Action at District Level",
-    date: "10 September 2026 (TBC)",
-    time: "2:00 PM - 4:00 PM EAT",
-    location: "Virtual (Zoom)",
-    type: "upcoming",
-    description: "Using routine data for action at district level to drive local health improvements.",
-    registrationUrl: "#"
+    id: "webinar-2-2026",
+    title:
+      "Strengthening Health Data Visualization for Evidence-Based Decision-Making",
+    date: "2 April 2026",
+    time: "11:00 AM - 1:00 PM EAT",
+    location: "Virtual",
+    type: "past",
+    description:
+      "A regional webinar on health data visualization and the packaging of analytical outputs to strengthen evidence-based decision-making at national and subnational levels.",
+    recordingUrl: "https://youtu.be/rCTy8cxxeXk",
+    posterUrl: "/images/events/health-data-visualization-2026.png",
+    materials: [
+      {
+        title: "Event Poster",
+        type: "poster",
+        url: "/images/events/health-data-visualization-2026.png",
+      },
+    ],
   },
-  {
-    id: "webinar-5-2026",
-    title: "5th Webinar: Building Sub-National Analytics Capacity",
-    date: "19 November 2026 (TBC)",
-    time: "2:00 PM - 4:00 PM EAT",
-    location: "Virtual (Zoom)",
-    type: "upcoming",
-    description: "Building sub-national analytics capacity for sustainable health data use.",
-    registrationUrl: "#"
-  },
+
   {
     id: "webinar-inaugural-2025",
-    title: "Inaugural Webinar: Institutionalization of Routine Health Data Analysis and Use in Africa",
+    title:
+      "Institutionalization of Routine Health Data Analytics and Use in Africa",
     date: "28 November 2025",
-    time: "2:00 PM - 4:00 PM EAT",
-    location: "Virtual (Zoom)",
+    time: "11:00 AM - 1:00 PM EAT",
+    location: "Virtual",
     type: "past",
-    description: "The inaugural webinar on institutionalization of routine health data analytics and use in Africa, marking the launch of a sustained learning platform under the Community of Practice.",
+    description:
+      "The inaugural regional Health Data Analytics Community of Practice webinar brought together participants from across Africa to discuss the institutionalization of routine health data analytics and use.",
     participants: 188,
     countries: 20,
-    recordingUrl: "#",
-    slidesUrl: "#",
+    recordingUrl: "https://youtu.be/naauqDBQzCA",
+    posterUrl: "/images/events/inaugural-webinar-2025.png",
+    materials: [
+      {
+        title: "Event Poster",
+        type: "poster",
+        url: "/images/events/inaugural-webinar-2025.png",
+      },
+    ],
     speakers: [
       {
-        name: "Prof. Fred Wabwire-Mangen",
-        title: "Distinguished Epidemiologist and Professor",
-        organization: "Makerere University School of Public Health"
-      },
-      {
-        name: "Prof. Rhoda Wanyenze",
-        title: "Professor and Dean",
-        organization: "Makerere University School of Public Health"
+        name: "Dr. Rhoda Wanyenze",
+        organization: "Makerere University School of Public Health",
       },
       {
         name: "Dr. Victor Alegana",
-        title: "Lead Spatial Epidemiologist",
-        organization: "WHO Africa"
+        organization: "Health Data Analytics Community of Practice",
       },
       {
-        name: "Dr. Estifanos Biru Shargie",
-        title: "Senior Specialist, Monitoring, Evaluation and Country Analysis",
-        organization: "The Global Fund"
-      }
-    ]
+        name: "Dr. Merawi Aragaw Tegegne",
+        organization: "Africa Centres for Disease Control and Prevention",
+      },
+      {
+        name: "Prof. Fred Wabwire-Mangen",
+        organization: "Makerere University School of Public Health",
+      },
+    ],
   },
+
   {
     id: "persuade-partners-2023",
-    title: "PERSuADE Partners Meeting 2023",
-    date: "11-13 December 2023",
-    location: "Rainbow Towers, Harare, Zimbabwe",
+    title: "PERSuADE Partners Meeting",
+    date: "2023",
+    location: "Regional",
     type: "past",
-    description: "Final partners meeting for the PERSuADE project, bringing together representatives from 12 universities and 12 Ministries of Health to discuss sustainability pathways.",
-    participants: 120,
-    countries: 12,
-    recordingUrl: "#",
-    slidesUrl: "#"
-  }
+    description:
+      "A regional partner engagement supporting collaboration, learning and the use of evidence for health decision-making.",
+    materials: [],
+  },
 ];
