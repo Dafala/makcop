@@ -27,6 +27,7 @@ export interface Event {
   participants?: number;
   countries?: number;
   registrationUrl?: string;
+  surveyUrl?: string;
   recordingUrl?: string;
   posterUrl?: string;
   materials?: EventMaterial[];
@@ -41,11 +42,19 @@ export const events: Event[] = [
     date: "1 October 2026",
     time: "11:00 AM - 1:00 PM EAT",
     location: "Virtual (Zoom)",
-    type: "upcoming",
+    type: "past",
     description:
-      "This regional webinar will explore how national health data systems and dashboards can be translated into practical subnational action for planning, supervision and service delivery.",
-    registrationUrl:
-      "https://us06web.zoom.us/meeting/register/QXy63fMWQz-Jt0dlqIW88g",
+      "This regional webinar explored how national health data systems and dashboards can be translated into practical subnational action for planning, supervision and service delivery.",
+    recordingUrl: "https://youtu.be/bwLUPPdpaHs",
+    posterUrl: "/images/events/subnational-data-use-2026.png",
+    surveyUrl: "/survey",
+    materials: [
+      {
+        title: "Event Poster",
+        type: "poster",
+        url: "/images/events/subnational-data-use-2026.png",
+      },
+    ],
   },
 
   {

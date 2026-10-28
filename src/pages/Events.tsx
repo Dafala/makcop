@@ -25,11 +25,15 @@ const Events = () => {
     (e) => e.id === "webinar-inaugural-2025"
   );
 
+  const recentWebinar = events.find(
+    (e) => e.id === "webinar-q3-2026"
+  );
+
   const quarterlySchedule = [
     { quarter: "Q1", month: "March", active: false },
     { quarter: "Q2", month: "June", active: false },
-    { quarter: "Q3", month: "October", active: true },
-    { quarter: "Q4", month: "November", active: false },
+    { quarter: "Q3", month: "October", active: false },
+    { quarter: "Q4", month: "November", active: true },
   ];
 
   return (
@@ -102,9 +106,136 @@ const Events = () => {
                   location={event.location}
                   type={event.type}
                   registrationUrl={event.registrationUrl}
+                  surveyUrl={event.surveyUrl}
                 />
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* RECENT WEBINAR - SURVEY OPEN */}
+      {recentWebinar && (
+        <section className="py-12">
+          <div className="container-section">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mb-8"
+            >
+              <span className="text-sm font-medium text-gold uppercase tracking-widest">
+                Recent Webinar
+              </span>
+
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
+                Survey Still
+                <span className="font-serif italic text-muted-foreground">
+                  {" "}
+                  Open
+                </span>
+              </h2>
+
+              <p className="text-muted-foreground mt-3 max-w-3xl">
+                Thank you for participating in the recent Health Data Analytics
+                Community of Practice webinar. The participant survey remains
+                open, and the webinar recording and event poster are now
+                available.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="max-w-5xl"
+            >
+              <div className="bg-card border rounded-2xl overflow-hidden shadow-sm">
+                <div className="grid lg:grid-cols-5">
+                  {/* POSTER */}
+                  <div className="lg:col-span-2 bg-muted">
+                    {recentWebinar.posterUrl && (
+                      <img
+                        src={recentWebinar.posterUrl}
+                        alt={recentWebinar.title}
+                        className="w-full h-full min-h-72 object-cover"
+                      />
+                    )}
+                  </div>
+
+                  {/* EVENT DETAILS */}
+                  <div className="lg:col-span-3 p-6 md:p-8">
+                    <div className="inline-flex items-center rounded-full bg-gold/15 px-3 py-1 mb-4">
+                      <span className="text-xs font-semibold text-gold uppercase tracking-wider">
+                        Survey Open
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug mb-4">
+                      {recentWebinar.title}
+                    </h3>
+
+                    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-5">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4 text-primary" />
+                        <span>{recentWebinar.date}</span>
+                      </div>
+
+                      {recentWebinar.time && (
+                        <span>{recentWebinar.time}</span>
+                      )}
+
+                      {recentWebinar.location && (
+                        <span>{recentWebinar.location}</span>
+                      )}
+                    </div>
+
+                    {recentWebinar.description && (
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                        {recentWebinar.description}
+                      </p>
+                    )}
+
+                    <div className="flex flex-wrap gap-3">
+                      {recentWebinar.surveyUrl && (
+                        <Button asChild>
+                          <Link to={recentWebinar.surveyUrl}>
+                            Take Survey
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                          </Link>
+                        </Button>
+                      )}
+
+                      {recentWebinar.recordingUrl && (
+                        <Button variant="outline" asChild>
+                          <a
+                            href={recentWebinar.recordingUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Play className="h-4 w-4 mr-2" />
+                            Watch Recording
+                          </a>
+                        </Button>
+                      )}
+
+                      {recentWebinar.posterUrl && (
+                        <Button variant="outline" asChild>
+                          <a
+                            href={recentWebinar.posterUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <FileText className="h-4 w-4 mr-2" />
+                            View Poster
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </section>
       )}
@@ -458,6 +589,7 @@ const Events = () => {
                 recordingUrl={event.recordingUrl}
                 posterUrl={event.posterUrl}
                 materials={event.materials}
+                surveyUrl={event.surveyUrl}
               />
             ))}
           </div>

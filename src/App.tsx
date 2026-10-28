@@ -11,6 +11,7 @@ import KnowledgeHub from "./pages/KnowledgeHub";
 import Patterns from "./pages/Patterns";
 import Community from "./pages/Community";
 import Events from "./pages/Events";
+import Survey from "./pages/Survey";
 import Publications from "./pages/Publications";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -31,6 +32,7 @@ const App = () => (
           <Route path="/patterns" element={<MainLayout><Patterns /></MainLayout>} />
           <Route path="/community" element={<MainLayout><Community /></MainLayout>} />
           <Route path="/events" element={<MainLayout><Events /></MainLayout>} />
+          <Route path="/survey" element={<MainLayout><Survey /></MainLayout>} />
           <Route path="/resources" element={<MainLayout><KnowledgeHub /></MainLayout>} />
           <Route path="/publications" element={<MainLayout><Publications /></MainLayout>} />
           <Route path="/contact" element={<MainLayout><Contact /></MainLayout>} />

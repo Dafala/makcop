@@ -8,6 +8,7 @@ import {
   Image,
   FileText,
   Download,
+  ClipboardList,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,7 @@ interface EventCardProps {
   posterUrl?: string;
   materials?: EventMaterial[];
   registrationUrl?: string;
+  surveyUrl?: string;
   className?: string;
 }
 
@@ -53,6 +55,7 @@ const EventCard = ({
   posterUrl,
   materials = [],
   registrationUrl,
+  surveyUrl,
   className,
 }: EventCardProps) => {
   const resourceMaterials = materials.filter(
@@ -98,7 +101,6 @@ const EventCard = ({
         {(participants || countries) && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Users className="h-4 w-4" />
-
             <span>
               {participants && `${participants} participants`}
               {participants && countries && " • "}
@@ -108,26 +110,56 @@ const EventCard = ({
         )}
       </div>
 
-      {/* UPCOMING EVENT BUTTON */}
-      {type === "upcoming" &&
-        registrationUrl &&
-        registrationUrl !== "#" && (
-          <Button size="sm" asChild>
-            <a
-              href={registrationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Register Now
-              <ExternalLink className="h-4 w-4 ml-2" />
-            </a>
-          </Button>
-        )}
+      {type === "upcoming" && (
+        <div className="flex flex-wrap gap-2">
+          {surveyUrl && surveyUrl !== "#" && (
+            <Button size="sm" asChild>
+              <a
+                href={surveyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <ClipboardList className="h-4 w-4 mr-2" />
+                Take Survey
+                <ExternalLink className="h-4 w-4 ml-2" />
+              </a>
+            </Button>
+          )}
 
-      {/* PAST EVENT ACTIONS */}
+          {!surveyUrl &&
+            registrationUrl &&
+            registrationUrl !== "#" && (
+              <Button size="sm" asChild>
+                <a
+                  href={registrationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Register Now
+                  <ExternalLink className="h-4 w-4 ml-2" />
+                </a>
+              </Button>
+            )}
+        </div>
+      )}
+
       {type === "past" && (
         <>
           <div className="flex flex-wrap gap-2">
+            {surveyUrl && surveyUrl !== "#" && (
+              <Button size="sm" asChild>
+                <a
+                  href={surveyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ClipboardList className="h-4 w-4 mr-2" />
+                  Take Survey
+                  <ExternalLink className="h-4 w-4 ml-2" />
+                </a>
+              </Button>
+            )}
+
             {recordingUrl && recordingUrl !== "#" && (
               <Button variant="outline" size="sm" asChild>
                 <a
@@ -155,12 +187,10 @@ const EventCard = ({
             )}
           </div>
 
-          {/* RESOURCES & OUTPUTS */}
           {resourceMaterials.length > 0 && (
             <div className="mt-5 pt-5 border-t">
               <div className="flex items-center gap-2 mb-3">
                 <FileText className="h-4 w-4 text-primary" />
-
                 <h4 className="text-sm font-semibold text-foreground">
                   Resources & Outputs
                 </h4>
