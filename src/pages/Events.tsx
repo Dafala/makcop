@@ -73,109 +73,57 @@ const Events = () => {
         </div>
       </section>
 
-      {/* UPCOMING EVENTS */}
-      {upcomingEvents.length > 0 && (
-        <section className="py-12 bg-secondary">
-          <div className="container-section">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="mb-12"
-            >
-              <span className="text-sm font-medium text-primary uppercase tracking-widest">
-                Coming Up
-              </span>
+      {/* RECENT WEBINAR + UPCOMING EVENTS */}
+      <section className="py-12 bg-secondary">
+        <div className="container-section">
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
+            {/* RECENT WEBINAR */}
+            {recentWebinar && (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+              >
+                <div className="mb-6">
+                  <span className="text-sm font-medium text-gold uppercase tracking-widest">
+                    Recent Webinar
+                  </span>
 
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
-                Upcoming
-                <span className="font-serif italic text-muted-foreground">
-                  {" "}
-                  Events
-                </span>
-              </h2>
-            </motion.div>
+                  <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
+                    Survey Still
+                    <span className="font-serif italic text-muted-foreground">
+                      {" "}
+                      Open
+                    </span>
+                  </h2>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              {upcomingEvents.map((event) => (
-                <EventCard
-                  key={event.id}
-                  title={event.title}
-                  date={event.date}
-                  time={event.time}
-                  location={event.location}
-                  type={event.type}
-                  registrationUrl={event.registrationUrl}
-                  surveyUrl={event.surveyUrl}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+                  <p className="text-muted-foreground mt-3">
+                    The participant survey remains open. You can also watch the
+                    webinar recording and view the event poster.
+                  </p>
+                </div>
 
-      {/* RECENT WEBINAR - SURVEY OPEN */}
-      {recentWebinar && (
-        <section className="py-12">
-          <div className="container-section">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-8"
-            >
-              <span className="text-sm font-medium text-gold uppercase tracking-widest">
-                Recent Webinar
-              </span>
+                <div className="bg-card border rounded-2xl overflow-hidden shadow-sm">
+                  {recentWebinar.posterUrl && (
+                    <img
+                      src={recentWebinar.posterUrl}
+                      alt={recentWebinar.title}
+                      className="w-full h-64 object-cover"
+                    />
+                  )}
 
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
-                Survey Still
-                <span className="font-serif italic text-muted-foreground">
-                  {" "}
-                  Open
-                </span>
-              </h2>
-
-              <p className="text-muted-foreground mt-3 max-w-3xl">
-                Thank you for participating in the recent Health Data Analytics
-                Community of Practice webinar. The participant survey remains
-                open, and the webinar recording and event poster are now
-                available.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="max-w-5xl"
-            >
-              <div className="bg-card border rounded-2xl overflow-hidden shadow-sm">
-                <div className="grid lg:grid-cols-5">
-                  {/* POSTER */}
-                  <div className="lg:col-span-2 bg-muted">
-                    {recentWebinar.posterUrl && (
-                      <img
-                        src={recentWebinar.posterUrl}
-                        alt={recentWebinar.title}
-                        className="w-full h-full min-h-72 object-cover"
-                      />
-                    )}
-                  </div>
-
-                  {/* EVENT DETAILS */}
-                  <div className="lg:col-span-3 p-6 md:p-8">
+                  <div className="p-6">
                     <div className="inline-flex items-center rounded-full bg-gold/15 px-3 py-1 mb-4">
                       <span className="text-xs font-semibold text-gold uppercase tracking-wider">
                         Survey Open
                       </span>
                     </div>
 
-                    <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug mb-4">
+                    <h3 className="text-xl font-bold text-foreground leading-snug mb-4">
                       {recentWebinar.title}
                     </h3>
 
-                    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-5">
+                    <div className="flex flex-wrap gap-3 text-sm text-muted-foreground mb-5">
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 text-primary" />
                         <span>{recentWebinar.date}</span>
@@ -234,11 +182,54 @@ const Events = () => {
                     </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            )}
+
+            {/* UPCOMING EVENTS */}
+            {upcomingEvents.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+              >
+                <div className="mb-6">
+                  <span className="text-sm font-medium text-primary uppercase tracking-widest">
+                    Coming Up
+                  </span>
+
+                  <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
+                    Upcoming
+                    <span className="font-serif italic text-muted-foreground">
+                      {" "}
+                      Events
+                    </span>
+                  </h2>
+
+                  <p className="text-muted-foreground mt-3">
+                    Join upcoming DATACOP webinars and regional learning
+                    sessions.
+                  </p>
+                </div>
+
+                <div className="space-y-6">
+                  {upcomingEvents.map((event) => (
+                    <EventCard
+                      key={event.id}
+                      title={event.title}
+                      date={event.date}
+                      time={event.time}
+                      location={event.location}
+                      type={event.type}
+                      registrationUrl={event.registrationUrl}
+                      surveyUrl={event.surveyUrl}
+                    />
+                  ))}
+                </div>
+              </motion.div>
+            )}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* FEATURED INAUGURAL WEBINAR */}
       {inauguralWebinar && (
