@@ -14,6 +14,7 @@ import Events from "./pages/Events";
 import Survey from "./pages/Survey";
 import Publications from "./pages/Publications";
 import Contact from "./pages/Contact";
+import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -35,6 +36,7 @@ const App = () => (
           <Route path="/survey" element={<MainLayout><Survey /></MainLayout>} />
           <Route path="/resources" element={<MainLayout><KnowledgeHub /></MainLayout>} />
           <Route path="/publications" element={<MainLayout><Publications /></MainLayout>} />
+          <Route path="/register" element={<MainLayout><Register /></MainLayout>} />
           <Route path="/contact" element={<MainLayout><Contact /></MainLayout>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

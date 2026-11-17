@@ -57,16 +57,19 @@ export const events: Event[] = [
     ],
   },
 
-  {
-    id: "webinar-q4-2026",
-    title: "Regional Health Data Analytics Community of Practice Webinar",
-    date: "19 November 2026",
-    time: "11:00 AM - 1:00 PM EAT",
-    location: "Virtual",
-    type: "upcoming",
-    description:
-      "The Q4 regional Community of Practice webinar will continue peer learning and exchange on strengthening routine health data analytics and use.",
-  },
+ {
+  id: "webinar-q4-2026",
+  title:
+    "Closing the Data Use Cycle: From Data Generation to Decisions, Action and Learning",
+  date: "26 November 2026",
+  time: "11:00 AM - 1:00 PM EAT",
+  location: "Virtual (Zoom)",
+  type: "upcoming",
+  description:
+    "This DATACOP webinar will explore how data generation, analysis, interpretation, decisions, action and learning contribute to evidence-informed health planning and service delivery.",
+  registrationUrl:
+    "https://us06web.zoom.us/meeting/register/8QmfpB0qTYSAuRALJ5-FPg",
+},
 
   {
     id: "webinar-3-2026",
