@@ -33,7 +33,7 @@ const Events = () => {
     { quarter: "Q1", month: "March", active: false },
     { quarter: "Q2", month: "June", active: false },
     { quarter: "Q3", month: "October", active: false },
-    { quarter: "Q4", month: "November", active: true },
+    { quarter: "Q4", month: "December", active: true },
   ];
 
   return (
