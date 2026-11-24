@@ -15,6 +15,7 @@ import Survey from "./pages/Survey";
 import Publications from "./pages/Publications";
 import Contact from "./pages/Contact";
 import Register from "./pages/Register";
+import WebinarRedirect from "./pages/WebinarRedirect";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -37,6 +38,7 @@ const App = () => (
           <Route path="/resources" element={<MainLayout><KnowledgeHub /></MainLayout>} />
           <Route path="/publications" element={<MainLayout><Publications /></MainLayout>} />
           <Route path="/register" element={<MainLayout><Register /></MainLayout>} />
+          <Route path="/register/q4-2026" element={<WebinarRedirect />} />
           <Route path="/contact" element={<MainLayout><Contact /></MainLayout>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
