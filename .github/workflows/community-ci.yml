@@ -1,0 +1,29 @@
+name: Community staging checks
+on:
+  push:
+    branches:
+      - feature/community-auth
+  pull_request:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build Vite frontend
+        run: npm run build
+      - name: Install backend dependencies
+        run: npm install --prefix server --no-audit --no-fund
+      - name: Check Node backend syntax
+        run: npm --prefix server run check
+      - name: Test password and session primitives
+        run: node --test server/test/security.test.cjs
