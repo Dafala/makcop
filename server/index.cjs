@@ -48,7 +48,25 @@ const mail = mailReady ? nodemailer.createTransport({
 const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      "script-src": ["'self'", "https://www.googletagmanager.com", "https://www.google-analytics.com"],
+      "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
+      "img-src": ["'self'", "data:", "https:"],
+      "frame-src": ["'self'", "https://www.youtube.com", "https://www.youtube-nocookie.com"],
+      "connect-src": ["'self'", "https://www.google-analytics.com", "https://region1.google-analytics.com"],
+      "upgrade-insecure-requests": PRODUCTION ? [] : null,
+    },
+  },
+}));
+app.use((req, res, next) => {
+  if (process.env.ROBOTS_NOINDEX === "true") {
+    res.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  next();
+});
 app.use(cors({ origin: FRONTEND_ORIGIN, credentials: true }));
 app.use(express.json({ limit: "16kb" }));
 app.use(cookieParser());
