@@ -24,6 +24,7 @@ The live static website on datacop.musph.ac.ug is NOT changed by this branch.
    Do not switch or overwrite datacop.musph.ac.ug.
 8. Set environment variables in the protected SiteGround Project settings, never in GitHub:
    NODE_ENV=production
+   ROBOTS_NOINDEX=true
    FRONTEND_URL=https://<actual-staging-domain>
    DB_HOST=<host supplied by SiteGround>
    DB_PORT=3306
