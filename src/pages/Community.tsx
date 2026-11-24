@@ -126,27 +126,30 @@ const Community = () => {
           <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[30vw] font-bold leading-none">JOIN</div>
         </div>
         <div className="container-section relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-3xl mx-auto text-center text-primary-foreground">
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} className="max-w-3xl mx-auto text-center text-primary-foreground">
             <div className="w-14 h-14 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center mx-auto mb-6">
-              <Mail className="h-7 w-7 text-gold" />
+              <Users className="h-7 w-7 text-gold" />
             </div>
             <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              Join via <span className="font-serif italic text-gold">Google Group</span>
+              Join the <span className="font-serif italic text-gold">DataCoP Community</span>
             </h2>
             <p className="text-sm text-primary-foreground/80 mb-6">
-              Our primary platform for ongoing exchange is a Google Group mailing list. By joining, you'll
-              receive updates on upcoming events, access to shared resources, and the ability to connect with fellow practitioners.
+              Connect with health data practitioners across Africa, exchange knowledge, share resources
+              and collaborate to strengthen routine health data analytics and use.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button size="lg" className="bg-gold text-foreground hover:bg-gold-light" asChild>
-                <a href="https://groups.google.com" target="_blank" rel="noopener noreferrer">
-                  Join the Google Group <ArrowRight className="ml-2 h-5 w-5" />
-                </a>
+                <Link to="/community/signup">Sign Up <ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" asChild>
-                <Link to="/contact">Contact Us First</Link>
+              <Button size="lg" variant="outline"
+                className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" asChild>
+                <Link to="/community/login">Log In</Link>
               </Button>
             </div>
+            <p className="mt-6 text-sm text-primary-foreground/80">
+              Need assistance? <Link to="/contact" className="text-gold underline">Contact us</Link>
+            </p>
           </motion.div>
         </div>
       </section>
