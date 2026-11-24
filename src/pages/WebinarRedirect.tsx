@@ -1,9 +1,12 @@
 import { useEffect } from "react";
 import { ExternalLink, CalendarDays, Clock3, Video } from "lucide-react";
 import maksphLogo from "@/assets/maksph-logo-new.png";
+import { events } from "@/data/events";
 
 const ZOOM_REGISTRATION_URL =
   "https://us06web.zoom.us/meeting/register/8QmfpB0qTYSAuRALJ5-FPg";
+
+const webinar = events.find((event) => event.id === "webinar-q4-2026");
 
 export default function WebinarRedirect() {
   useEffect(() => {
@@ -31,7 +34,7 @@ export default function WebinarRedirect() {
               DataCoP Q4 2026 Webinar
             </p>
             <h1 className="text-2xl font-bold leading-snug text-foreground md:text-3xl">
-              Closing the Data Use Cycle: From Data Generation to Decisions, Action and Learning
+              {webinar?.title ?? "DataCoP Q4 2026 Webinar"}
             </h1>
 
             <p className="mt-5 text-sm font-semibold text-primary">
@@ -41,15 +44,15 @@ export default function WebinarRedirect() {
             <div className="mt-5 space-y-3 text-sm text-foreground">
               <p className="flex items-center gap-3">
                 <CalendarDays className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-                <span>Thursday, 3 December 2026</span>
+                <span>{webinar?.date}</span>
               </p>
               <p className="flex items-center gap-3">
                 <Clock3 className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-                <span>2:00 PM – 4:00 PM EAT (Uganda time)</span>
+                <span>{webinar?.time}</span>
               </p>
               <p className="flex items-center gap-3">
                 <Video className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-                <span>Virtual (Zoom)</span>
+                <span>{webinar?.location}</span>
               </p>
             </div>
 
