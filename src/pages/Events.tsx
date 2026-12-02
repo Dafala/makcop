@@ -220,6 +220,8 @@ const Events = () => {
                       time={event.time}
                       location={event.location}
                       type={event.type}
+                      posterUrl={event.posterUrl}
+
                       registrationUrl={event.registrationUrl}
                       surveyUrl={event.surveyUrl}
                     />

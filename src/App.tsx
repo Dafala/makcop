@@ -10,8 +10,13 @@ import AboutCoP from "./pages/AboutCoP";
 import KnowledgeHub from "./pages/KnowledgeHub";
 import Patterns from "./pages/Patterns";
 import Community from "./pages/Community";
+import AccountRecovery from "./pages/AccountRecovery";
+import MemberDashboard from "./pages/MemberDashboard";
+import Login from "./pages/Login";
+import SignUp from "./pages/SignUp";
 import Events from "./pages/Events";
 import Survey from "./pages/Survey";
+import Q4Survey from "./pages/Q4Survey";
 import Publications from "./pages/Publications";
 import Contact from "./pages/Contact";
 import Register from "./pages/Register";
@@ -33,8 +38,16 @@ const App = () => (
           <Route path="/knowledge-hub" element={<MainLayout><KnowledgeHub /></MainLayout>} />
           <Route path="/patterns" element={<MainLayout><Patterns /></MainLayout>} />
           <Route path="/community" element={<MainLayout><Community /></MainLayout>} />
+          <Route path="/community/signup" element={<MainLayout><SignUp /></MainLayout>} />
+          <Route path="/community/login" element={<MainLayout><Login /></MainLayout>} />
+          <Route path="/community/dashboard" element={<MainLayout><MemberDashboard /></MainLayout>} />
+          <Route path="/community/verify" element={<MainLayout><AccountRecovery mode="verify" /></MainLayout>} />
+          <Route path="/community/forgot-password" element={<MainLayout><AccountRecovery mode="forgot-password" /></MainLayout>} />
+          <Route path="/community/reset-password" element={<MainLayout><AccountRecovery mode="reset-password" /></MainLayout>} />
+          <Route path="/community/resend-verification" element={<MainLayout><AccountRecovery mode="resend-verification" /></MainLayout>} />
           <Route path="/events" element={<MainLayout><Events /></MainLayout>} />
           <Route path="/survey" element={<MainLayout><Survey /></MainLayout>} />
+          <Route path="/survey/q4-2026" element={<MainLayout><Q4Survey /></MainLayout>} />
           <Route path="/resources" element={<MainLayout><KnowledgeHub /></MainLayout>} />
           <Route path="/publications" element={<MainLayout><Publications /></MainLayout>} />
           <Route path="/register" element={<MainLayout><Register /></MainLayout>} />

@@ -120,59 +120,72 @@ const Community = () => {
       </section>
 
       {/* Join Section */}
-      <section className="py-12 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-maroon to-primary" />
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[30vw] font-bold leading-none">JOIN</div>
-        </div>
-        <div className="container-section relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-3xl mx-auto text-center text-primary-foreground">
-            <div className="w-14 h-14 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center mx-auto mb-6">
-              <Mail className="h-7 w-7 text-gold" />
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              Join via <span className="font-serif italic text-gold">Google Group</span>
-            </h2>
-            <p className="text-sm text-primary-foreground/80 mb-6">
-              Our primary platform for ongoing exchange is a Google Group mailing list. By joining, you'll
-              receive updates on upcoming events, access to shared resources, and the ability to connect with fellow practitioners.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Button size="lg" className="bg-gold text-foreground hover:bg-gold-light" asChild>
-                <a href="https://groups.google.com" target="_blank" rel="noopener noreferrer">
-                  Join the Google Group <ArrowRight className="ml-2 h-5 w-5" />
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" asChild>
-                <Link to="/contact">Contact Us First</Link>
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+     <section className="py-12 relative overflow-hidden">
+  <div className="absolute inset-0 bg-gradient-to-br from-primary via-maroon to-primary" />
 
-      {/* Community Norms */}
-      <section className="py-12 bg-secondary">
-        <div className="container-section">
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center mb-8">
-            <span className="text-sm font-medium text-gold uppercase tracking-widest">Our Values</span>
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
-              Community <span className="font-serif italic text-muted-foreground">Norms</span>
-            </h2>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {norms.map((norm, index) => (
-              <motion.div key={norm.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }} className="text-center">
-                <div className="w-12 h-12 rounded-xl bg-card border flex items-center justify-center mx-auto mb-4">
-                  <norm.icon className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="text-base font-bold text-foreground mb-2">{norm.title}</h3>
-                <p className="text-sm text-muted-foreground">{norm.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+  <div className="absolute inset-0 opacity-10">
+    <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[30vw] font-bold leading-none">
+      JOIN
+    </div>
+  </div>
+
+  <div className="container-section relative z-10">
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="max-w-3xl mx-auto text-center text-primary-foreground"
+    >
+      <div className="w-14 h-14 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center mx-auto mb-6">
+        <Users className="h-7 w-7 text-gold" />
+      </div>
+
+      <h2 className="text-2xl md:text-3xl font-bold mb-4">
+        Join the{" "}
+        <span className="font-serif italic text-gold">
+          DataCoP Community
+        </span>
+      </h2>
+
+      <p className="text-sm text-primary-foreground/80 mb-6">
+        Connect with health data practitioners across Africa,
+        exchange knowledge, share resources and collaborate
+        to strengthen routine health data analytics and use.
+      </p>
+
+      <div className="flex flex-wrap justify-center gap-4">
+        <Button
+          size="lg"
+          className="bg-gold text-foreground hover:bg-gold-light"
+          asChild
+        >
+          <Link to="/community/signup">
+            Sign Up
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Link>
+        </Button>
+
+        <Button
+          size="lg"
+          variant="outline"
+          className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+          asChild
+        >
+          <Link to="/community/login">
+            Log In
+          </Link>
+        </Button>
+      </div>
+
+      <p className="mt-6 text-sm text-primary-foreground/80">
+        Need assistance?{" "}
+        <Link to="/contact" className="text-gold underline">
+          Contact us
+        </Link>
+      </p>
+    </motion.div>
+  </div>
+</section>
 
       {/* Testimonials */}
       <section className="py-12">

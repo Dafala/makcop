@@ -67,6 +67,10 @@ export const events: Event[] = [
   type: "upcoming",
   description:
     "This DATACOP webinar will explore how data generation, analysis, interpretation, decisions, action and learning contribute to evidence-informed health planning and service delivery. Please note: the webinar has been rescheduled to 3 December 2026, 2:00 PM - 4:00 PM EAT.",
+  posterUrl: "/images/events/q4-2026-webinar-poster.jpg",
+
+  surveyUrl: "/survey/q4-2026",
+
   registrationUrl:
     "https://us06web.zoom.us/meeting/register/8QmfpB0qTYSAuRALJ5-FPg",
 },
