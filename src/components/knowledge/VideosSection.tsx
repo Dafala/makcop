@@ -2,6 +2,15 @@ import { motion } from "framer-motion";
 
 const videos = [
   {
+    id: 5,
+    title:
+      "Digital Health Forum 2026: Advancing Digital Health and Informatics for Universal Health Coverage",
+    description:
+      "Organized by Makerere University School of Public Health (MakSPH), Uganda, in partnership with Tallinn University of Technology (TalTech), Estonia. The forum explored digital health transformation, health informatics, interoperability, capacity building and universal health coverage.",
+    videoId: "nYzGizIkdL8",
+    tags: ["Digital Health", "Health Informatics", "Interoperability", "Digital Transformation"],
+  },
+  {
     id: 1,
     title: "Health Data Institutionalization Webinar",
     description:
