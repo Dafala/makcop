@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 
 const videos = [
@@ -47,6 +48,25 @@ const videos = [
 ];
 
 const VideosSection = () => {
+  const [search, setSearch] = useState("");
+  const [topic, setTopic] = useState("All Topics");
+
+  const topics = [
+    "All Topics",
+    ...Array.from(new Set(videos.flatMap(video => video.tags)))
+  ];
+
+  const filteredVideos = videos.filter(video => {
+    const text = [
+      video.title,
+      video.description,
+      ...video.tags
+    ].join(" ").toLowerCase();
+
+    return text.includes(search.toLowerCase()) &&
+      (topic === "All Topics" || video.tags.includes(topic));
+  });
+
   return (
     <section className="py-16 bg-background">
       <div className="container-section">
@@ -74,8 +94,43 @@ const VideosSection = () => {
           </p>
         </motion.div>
 
+        <div className="mb-8 space-y-4">
+          <input
+            type="search"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            placeholder="Search webinars, topics and learning resources..."
+            aria-label="Search videos"
+            className="w-full rounded-lg border bg-background px-4 py-3 text-sm"
+          />
+
+          <div className="flex flex-wrap gap-2">
+            {topics.map(item => (
+              <button
+                key={item}
+                onClick={() => setTopic(item)}
+                className={item === topic
+                  ? "rounded-full bg-primary text-primary-foreground px-4 py-2 text-xs"
+                  : "rounded-full border bg-card px-4 py-2 text-xs hover:bg-secondary"}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <p className="text-sm text-muted-foreground">
+            Showing {filteredVideos.length} of {videos.length} videos
+          </p>
+        </div>
+
+        {filteredVideos.length === 0 && (
+          <p className="py-10 text-center text-muted-foreground">
+            No matching videos found.
+          </p>
+        )}
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {videos.map((video, index) => (
+          {filteredVideos.map((video, index) => (
             <motion.article
               key={video.id}
               initial={{ opacity: 0, y: 20 }}

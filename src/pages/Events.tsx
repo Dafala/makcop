@@ -26,14 +26,14 @@ const Events = () => {
   );
 
   const recentWebinar = events.find(
-    (e) => e.id === "webinar-q3-2026"
+    (e) => e.id === "webinar-q4-2026"
   );
 
   const quarterlySchedule = [
     { quarter: "Q1", month: "March", active: false },
     { quarter: "Q2", month: "June", active: false },
     { quarter: "Q3", month: "October", active: false },
-    { quarter: "Q4", month: "December", active: true },
+    { quarter: "Q4", month: "December", active: false },
   ];
 
   return (
@@ -90,16 +90,15 @@ const Events = () => {
                   </span>
 
                   <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-3">
-                    Survey Still
+                    Webinar
                     <span className="font-serif italic text-muted-foreground">
                       {" "}
-                      Open
+                      Completed
                     </span>
                   </h2>
 
                   <p className="text-muted-foreground mt-3">
-                    The participant survey remains open. You can also watch the
-                    webinar recording and view the event poster.
+                    Thank you for participating. Please share your feedback and view the event poster.
                   </p>
                 </div>
 
@@ -108,14 +107,14 @@ const Events = () => {
                     <img
                       src={recentWebinar.posterUrl}
                       alt={recentWebinar.title}
-                      className="w-full h-64 object-cover"
+                      className="w-full max-h-[280px] object-contain bg-white p-3"
                     />
                   )}
 
                   <div className="p-6">
                     <div className="inline-flex items-center rounded-full bg-gold/15 px-3 py-1 mb-4">
                       <span className="text-xs font-semibold text-gold uppercase tracking-wider">
-                        Survey Open
+                        Completed
                       </span>
                     </div>
 

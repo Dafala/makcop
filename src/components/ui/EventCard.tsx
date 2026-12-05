@@ -87,7 +87,7 @@ const EventCard = ({
               src={posterUrl}
               alt={`Official webinar poster: ${title}`}
               loading="lazy"
-              className="h-auto max-h-[380px] w-full rounded-lg border border-border object-contain"
+              className="h-auto max-h-[280px] w-full rounded-lg border border-border object-contain"
             />
           </a>
         )}
