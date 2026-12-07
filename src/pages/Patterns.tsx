@@ -7,7 +7,7 @@ import ethiopiaPresenter from "@/assets/ethiopia-presenter.jpg";
 import rwandaPresenter from "@/assets/rwanda-presenter.jpg";
 import ugandaPresenter from "@/assets/uganda-presenter.jpg";
 import zimbabwePresenter from "@/assets/zimbabwe-presenter.jpg";
-import africaWebinarMap from "@/assets/africa-webinar-map.png";
+import africaWebinarMap from "@/assets/africa-webinar-map.webp";
 
 const presenterImages: Record<string, string> = {
   ethiopia: ethiopiaPresenter,

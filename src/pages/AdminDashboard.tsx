@@ -1,3 +1,4 @@
+import { NavLink as OverviewNavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { communityApi } from "@/lib/communityApi";
@@ -88,9 +89,13 @@ export default function AdminDashboard() {
     { label: "Members", icon: Users },
     { label: "Permissions", icon: ShieldCheck },
     { label: "Discussions", icon: MessageSquare },
+    { label: "Content Reports", icon: MessageSquare },
+    { label: "Message Reports", icon: MessageSquare },
     { label: "Resources", icon: FolderOpen },
     { label: "Announcements", icon: Megaphone },
     { label: "Analytics", icon: BarChart3 },
+    { label: "Events", icon: BarChart3 },
+    { label: "Polls", icon: BarChart3 },
     { label: "Audit Logs", icon: ClipboardList },
     { label: "Security", icon: Settings }
   ];
@@ -119,19 +124,27 @@ export default function AdminDashboard() {
             ADMINISTRATION
           </p>
 
-          {navigation.map((item, index) => item.label === "Members" ? (<Link key={item.label} to="/community/admin/members" className="flex items-center gap-3 w-full p-3 mb-1 rounded-lg text-sm hover:bg-red-50 text-[#800020]"><Users size={18} /> Members</Link>) : (
-            <button
-              key={item.label}
-              disabled={index !== 0}
-              className={`flex items-center gap-3 w-full p-3 mb-1 rounded-lg text-sm
-                ${index === 0
-                  ? "bg-[#800020] text-white"
-                  : "text-slate-500 opacity-60"}`}
-            >
-              <item.icon size={18} />
-              {item.label}
-            </button>
-          ))}
+          {navigation.map((item) => (
+  <OverviewNavLink
+    key={item.label}
+    end
+    to={item.label === "Overview"
+      ? "/community/admin"
+      : "/community/admin/" +
+        (item.label === "Content Reports"
+          ? "discussion-reports"
+          : item.label.toLowerCase().replace(/ /g, "-"))}
+    className={({ isActive }) =>
+      "flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition-colors " +
+      (isActive
+        ? "bg-black/10 font-semibold"
+        : "hover:bg-black/10")
+    }
+  >
+    <item.icon className="h-5 w-5" />
+    <span>{item.label}</span>
+  </OverviewNavLink>
+))}
 
           <Link
             to="/community/dashboard"

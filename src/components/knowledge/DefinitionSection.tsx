@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { institutionalizationDefinition } from "@/data/knowledge";
 import drAlegana from "@/assets/dr-alegana.jpg";
-import decisionRoomsModel from "@/assets/decision-rooms-model.png";
+import decisionRoomsModel from "@/assets/decision-rooms-model.webp";
 
 const DefinitionSection = () => {
   return (

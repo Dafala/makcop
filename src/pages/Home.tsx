@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Users, BookOpen, Calendar, Globe, TrendingUp, Building2, Quote, ChevronRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-africa-network.jpg";
-import webinarMapImage from "@/assets/africa-webinar-map.png";
+import webinarMapImage from "@/assets/africa-webinar-map.webp";
 import profWanyenze from "@/assets/prof-wanyenze.png";
 
 const Home = () => {

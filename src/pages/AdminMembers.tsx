@@ -33,6 +33,44 @@ export default function AdminMembers() {
   const [status, setStatus] = useState("");
   const [total, setTotal] = useState(0);
   const [refresh, setRefresh] = useState(0);
+  const [actionId, setActionId] = useState<number | null>(null);
+  const [notice, setNotice] = useState("");
+  const [actionError, setActionError] = useState("");
+
+  async function changeStatus(member: Member) {
+    const status = member.status === "active"
+      ? "suspended" : "active";
+
+    const action = status === "suspended"
+      ? "Suspend" : "Reactivate";
+
+    if (!window.confirm(action + " account for " + member.fullName + "?")) {
+      return;
+    }
+
+    setActionId(member.id);
+    setNotice("");
+    setActionError("");
+
+    try {
+      const result = await communityApi<{ message: string }>(
+        "/admin/members/" + member.id + "/status",
+        {
+          method: "PATCH",
+          body: JSON.stringify({ status })
+        }
+      );
+
+      setNotice(result.message);
+      setRefresh(n => n + 1);
+
+    } catch (err) {
+      setActionError(err instanceof Error
+        ? err.message : "Unable to update account.");
+    } finally {
+      setActionId(null);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -130,6 +168,18 @@ export default function AdminMembers() {
           </button>
         </form>
 
+        {notice && (
+          <div role="status" className="bg-green-50 text-green-800 border border-green-200 p-4 rounded-lg mb-5">
+            {notice}
+          </div>
+        )}
+
+        {actionError && (
+          <div role="alert" className="bg-red-50 text-red-800 p-4 rounded-lg mb-5">
+            {actionError}
+          </div>
+        )}
+
         {loading && <p>Loading members...</p>}
 
         {error && (
@@ -149,7 +199,7 @@ export default function AdminMembers() {
                 <thead className="bg-slate-100">
                   <tr>
                     {["Name", "Email", "Country", "Organisation",
-                      "Job Title", "Role", "Status", "Verified"]
+                      "Job Title", "Role", "Status", "Verified", "Actions"]
                       .map(label => (
                         <th key={label} className="p-3">{label}</th>
                       ))}
@@ -178,6 +228,36 @@ export default function AdminMembers() {
                       </td>
                       <td className="p-3">
                         {member.emailVerifiedAt ? "Yes" : "No"}
+                      </td>
+
+                      <td className="p-3">
+                        {member.role === "member" &&
+                         member.emailVerifiedAt &&
+                         ["active", "suspended"].includes(member.status) ? (
+                          <button
+                            type="button"
+                            disabled={actionId !== null}
+                            onClick={() => changeStatus(member)}
+                            className={
+                              "px-3 py-2 rounded-lg text-xs font-semibold disabled:opacity-50 " +
+                              (member.status === "active"
+                                ? "bg-red-100 text-red-800 hover:bg-red-200"
+                                : "bg-green-100 text-green-800 hover:bg-green-200")
+                            }
+                          >
+                            {actionId === member.id
+                              ? "Processing..."
+                              : member.status === "active"
+                              ? "Suspend"
+                              : "Reactivate"}
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-500">
+                            {member.role !== "member"
+                              ? "Protected"
+                              : "Awaiting verification"}
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}

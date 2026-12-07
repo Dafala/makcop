@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { knowledgeThemes, keyLessons } from "@/data/knowledge";
-import decisionRoomsHero from "@/assets/decision-rooms-hero.png";
+import decisionRoomsHero from "@/assets/decision-rooms-hero.webp";
 
 const HeroSection = () => {
   return (

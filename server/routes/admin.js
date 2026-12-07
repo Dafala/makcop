@@ -18,7 +18,7 @@ async function requireAdmin(req, res, next) {
     }
 
     const [rows] = await pool.execute(
-      `SELECT u.id, u.full_name AS fullName, u.role
+      `SELECT u.id, u.full_name AS fullName, u.role, s.id AS sessionId
        FROM sessions s
        INNER JOIN users u ON u.id = s.user_id
        WHERE s.token_hash = ?
@@ -41,7 +41,9 @@ async function requireAdmin(req, res, next) {
       });
     }
 
-    req.admin = rows[0];
+    const { sessionId, ...administrator } = rows[0];
+    req.adminSessionId = sessionId;
+    req.admin = administrator;
     next();
 
   } catch (error) {
@@ -50,6 +52,40 @@ async function requireAdmin(req, res, next) {
 }
 
 router.use(requireAdmin);
+// DATACOP_SESSION_MFA_GATE: only enrollment and challenge precede MFA.
+router.use("/mfa", require("./mfa"));
+router.use(async (req, res, next) => {
+  try {
+    const [rows] = await pool.execute(
+      `SELECT 1 FROM admin_mfa m
+       JOIN admin_mfa_sessions v ON v.session_id = ?
+       WHERE m.user_id = ? AND m.enabled_at IS NOT NULL
+         AND v.verified_at >= m.enabled_at LIMIT 1`,
+      [req.adminSessionId, req.admin.id]
+    );
+    if (!rows.length) return res.status(403).json({
+      code: "MFA_REQUIRED", message: "Complete administrator MFA first."
+    });
+    next();
+  } catch (error) { next(error); }
+});
+router.use("/engagement", require("./engagement").admin);
+router.use("/events", require("./communityEvents").admin);
+router.use("/event-attendance", require("./eventAttendance"));
+router.use("/learning", require("./communityLearning").admin);
+router.use("/growth", require("./communityGrowth").admin);
+router.use("/research-centre", require("./communityResearch").admin);
+router.use("/operations", require("./communityOperations").admin);
+router.use("/privacy-centre", require("./communityPrivacy").admin);
+router.use("/polls", require("./polls").admin);
+router.use("/message-reports", require("./adminMessageReports"));
+router.use("/traffic", require("./traffic").admin);
+router.use("/analytics", require("./analytics"));
+router.use("/announcements", require("./announcements").admin);
+router.use("/resources", require("./resources").admin);
+router.use("/discussion-reports", require("./discussionReports").admin);
+router.use("/discussions", require("./adminDiscussions"));
+
 
 router.get("/overview", async (req, res, next) => {
   try {
@@ -140,6 +176,148 @@ router.get("/members", async (req, res, next) => {
       total: Number(totals[0].total),
       page,
       hasMore: members.length > 50
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.patch("/members/:id/status", async (req, res, next) => {
+  let connection;
+
+  try {
+    const id = Number(req.params.id);
+    const { status } = req.body || {};
+
+    if (!Number.isSafeInteger(id) || id < 1 ||
+        !["active", "suspended"].includes(status)) {
+      return res.status(400).json({
+        message: "Invalid account or status."
+      });
+    }
+
+    if (String(id) === String(req.admin.id)) {
+      return res.status(403).json({
+        message: "You cannot change your own account status."
+      });
+    }
+
+    connection = await pool.getConnection();
+    await connection.beginTransaction();
+
+    const [rows] = await connection.execute(
+      `SELECT id, role, status, email_verified_at
+       FROM users WHERE id = ? FOR UPDATE`,
+      [id]
+    );
+
+    if (!rows.length) {
+      await connection.rollback();
+      return res.status(404).json({
+        message: "Member not found."
+      });
+    }
+
+    const member = rows[0];
+
+    if (member.role !== "member") {
+      await connection.rollback();
+      return res.status(403).json({
+        message: "Protected account."
+      });
+    }
+
+    if (!member.email_verified_at ||
+        !["active", "suspended"].includes(member.status)) {
+      await connection.rollback();
+      return res.status(400).json({
+        message: "Only verified member accounts can be managed."
+      });
+    }
+
+    if (member.status === status) {
+      await connection.rollback();
+      return res.json({
+        message: "Account status is already up to date."
+      });
+    }
+
+    await connection.execute(
+      "UPDATE users SET status = ? WHERE id = ?",
+      [status, id]
+    );
+
+    if (status === "suspended") {
+      await connection.execute(
+        "DELETE FROM sessions WHERE user_id = ?",
+        [id]
+      );
+    }
+
+    await connection.execute(
+      `INSERT INTO admin_audit_logs
+       (admin_id, target_user_id, action,
+        previous_status, new_status, created_at)
+       VALUES (?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
+      [
+        req.admin.id,
+        id,
+        status === "suspended"
+          ? "SUSPEND_MEMBER"
+          : "REACTIVATE_MEMBER",
+        member.status,
+        status
+      ]
+    );
+
+    await connection.commit();
+
+    res.json({
+      message: status === "suspended"
+        ? "Member suspended successfully."
+        : "Member reactivated successfully."
+    });
+
+  } catch (error) {
+    if (connection) await connection.rollback();
+    next(error);
+  } finally {
+    if (connection) connection.release();
+  }
+});
+
+
+router.get("/audit-logs", async (req, res, next) => {
+  try {
+    const page = Number(req.query.page || 1);
+
+    if (!Number.isSafeInteger(page) || page < 1 || page > 1000000) {
+      return res.status(400).json({
+        message: "Invalid page number."
+      });
+    }
+
+    const [logs] = await pool.execute(`
+      SELECT
+        l.id,
+        a.full_name AS administrator,
+        u.full_name AS member,
+        l.action,
+        l.previous_status AS previousStatus,
+        l.new_status AS newStatus,
+        l.created_at AS createdAt
+      FROM admin_audit_logs l
+      LEFT JOIN users a ON a.id = l.admin_id
+      LEFT JOIN users u ON u.id = l.target_user_id
+      ORDER BY l.created_at DESC, l.id DESC
+      LIMIT 51 OFFSET ?
+    `, [(page - 1) * 50]);
+
+    res.json({
+      logs: logs.slice(0, 50),
+      page,
+      hasMore: logs.length > 50
     });
 
   } catch (error) {

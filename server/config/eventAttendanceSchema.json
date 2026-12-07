@@ -1,0 +1,23 @@
+{
+  "reg": "community_event_registrations",
+  "key": [
+    {
+      "a": "event_id",
+      "r": "event_id"
+    },
+    {
+      "a": "user_id",
+      "r": "user_id"
+    }
+  ],
+  "event": "event_id",
+  "member": "user_id",
+  "rs": null,
+  "registered": "registered",
+  "cancelled": null,
+  "events": "community_events",
+  "eid": "id",
+  "title": "title",
+  "es": "status",
+  "eventCancelled": "cancelled"
+}

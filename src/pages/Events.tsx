@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import EventCard from "@/components/ui/EventCard";
 import { events } from "@/data/events";
 
-import africaWebinarParticipation from "@/assets/africa-webinar-participation.png";
+import africaWebinarParticipation from "@/assets/africa-webinar-participation.webp";
 import drShargie from "@/assets/dr-shargie.jpg";
 
 const Events = () => {

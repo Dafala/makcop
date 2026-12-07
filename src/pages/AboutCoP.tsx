@@ -3,7 +3,7 @@ import { Target, Users, BookOpen, TrendingUp, Building2, Heart, Quote, ArrowRigh
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import partnersGroupPhoto from "@/assets/partners-group-photo.png";
-import persuadeInfographic from "@/assets/persuade-story-infographic.png";
+import persuadeInfographic from "@/assets/persuade-story-infographic.webp";
 import profWanyenze from "@/assets/prof-wanyenze.jpg";
 import ireneWanyana from "@/assets/irene-wanyana.jpg";
 
