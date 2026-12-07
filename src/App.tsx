@@ -12,6 +12,9 @@ import Patterns from "./pages/Patterns";
 import Community from "./pages/Community";
 import AccountRecovery from "./pages/AccountRecovery";
 import MemberDashboard from "./pages/MemberDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminMembers from "./pages/AdminMembers";
+import AdminLogin from "./pages/AdminLogin";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import Events from "./pages/Events";
@@ -41,6 +44,9 @@ const App = () => (
           <Route path="/community/signup" element={<MainLayout><SignUp /></MainLayout>} />
           <Route path="/community/login" element={<MainLayout><Login /></MainLayout>} />
           <Route path="/community/dashboard" element={<MainLayout><MemberDashboard /></MainLayout>} />
+          <Route path="/community/admin/login" element={<AdminLogin />} />
+          <Route path="/community/admin" element={<AdminDashboard />} />
+          <Route path="/community/admin/members" element={<AdminMembers />} />
           <Route path="/community/verify" element={<MainLayout><AccountRecovery mode="verify" /></MainLayout>} />
           <Route path="/community/forgot-password" element={<MainLayout><AccountRecovery mode="forgot-password" /></MainLayout>} />
           <Route path="/community/reset-password" element={<MainLayout><AccountRecovery mode="reset-password" /></MainLayout>} />
