@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "start": "npm --prefix server start"
+    "start": "npm --prefix server start",
+    "build:backend": "npm --prefix server ci --omit=dev"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
